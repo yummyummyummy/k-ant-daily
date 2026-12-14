@@ -41,6 +41,10 @@ events:
   title: 선물·옵션 동시만기일 (분기)
   description: KOSPI200 선물·옵션 동시만기 (분기 2번째 목요일). 연말 수급과 겹침.
   importance: 2
+  result:
+    outcome: neutral
+    summary: "코스피 5351.09로 전일 대비 1.71% 상승 마감. 만기 관련 프로그램 매매의 영향은 확인하지 못했다. 다음 날(12/11) FOMC 인상·AI 자금조달 우려로 코스피 -5.36%."
+    filled_at: '2026-12-15'
 - date: '2026-12-17'
   category: earnings
   title: 마이크론 회계 1분기 실적 발표
@@ -91,3 +95,17 @@ events:
   description: 2027년 첫 회의. 12월 점도표가 시사한 추가 인상 여부.
   source: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
   importance: 3
+- date_range:
+  - '2026-12-17'
+  - '2026-12-18'
+  category: macro
+  title: 일본은행 금융정책결정회의
+  description: 18일 결정. 정책금리 1.25%→1.50% 인상(1995년 이후 최고) 관측. 엔 캐리 자금·원화 흐름 변수.
+  source: https://asia.nikkei.com/economy/bank-of-japan/boj-to-raise-its-policy-rate-to-1.5-next-week
+  importance: 3
+- date: '2026-12-31'
+  category: holiday
+  title: 연말 휴장 (목)
+  description: KRX 연말 휴장일. 2026년 마지막 거래일은 12/30(수). 이어 1/1 신정 휴장.
+  source: https://www.calendarlabs.com/krx-market-holidays-2026/
+  importance: 2

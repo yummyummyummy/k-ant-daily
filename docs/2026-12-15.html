@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴욕 1%대·반도체 3% 하락, 이번 주 마이크론·일본은행 · 12월 15일 (화)</title>
+<meta property="og:title" content="12월 15일 (화) 장전 브리핑 — 뉴욕 1%대·반도체 3% 하락, 이번 주 마이크론·일본은행">
+<meta property="og:description" content="간밤 뉴욕 3대 지수가 모두 1%대 내렸고 필라델피아 반도체지수는 3.07% 떨어졌다. 엔비디아의 중국 수출 라이선스를 문제 삼는 미 상원의원들의 움직임이 보도됐고, 은행주와 브리스톨마이어스스퀴브(임상 실패)도 약했다. / 오라클은 장 마감 뒤 시장 예상을 웃도는 분기 실적을 내 시간외에서 올랐다. 다만 연간 주당순이익 가이던스는 예상치를 소폭 밑돌았고, 대규모 투자 부담은 여전히 따져볼 거리다. / 코스피는 직전 거래일 1.32% 반등했지만 외국인은 7거래일 연속 순매도했다. SK하이닉스의 20조원 자사주 매입이 오늘 끝나고, 17일 마이크론 실적과 18일 일본은행 결정이 이어진다.">
+<meta property="og:type" content="article">
+<style>:root {
+  --bg: #f6f5f1; --panel: #fff; --panel-2: #faf9f6; --ink: #18191b; --ink-2: #3d4046; --muted: #757981;
+  --line: #e6e3db; --up: #d23347; --up-bg: #fdecee; --down: #2a66c9; --down-bg: #eaf1fc; --accent: #18191b;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214; --panel: #1a1c1f; --panel-2: #202327; --ink: #eceae4; --ink-2: #c9c7c0; --muted: #8e9198;
+    --line: #2c2f34; --up: #ff6b7d; --up-bg: #3a1d22; --down: #6ea2ff; --down-bg: #1b2a44; --accent: #eceae4;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.65 "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: inherit; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+.n { font-variant-numeric: tabular-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+.muted, .small { color: var(--muted); font-size: 13px; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.brand { font-weight: 800; letter-spacing: -.03em; }
+.top nav a { color: var(--muted); font-size: 13px; text-decoration: none; margin-left: 10px; }
+.top nav a:hover { color: var(--ink); }
+
+h1 { font-size: clamp(24px, 6vw, 32px); line-height: 1.3; letter-spacing: -.04em; margin: 4px 0 6px; }
+.dateline { color: var(--muted); font-size: 14px; }
+.tldr { margin: 16px 0 0; padding: 14px 16px 14px 34px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.tldr li { margin: 4px 0; }
+.warn { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--up-bg); font-size: 14px; }
+
+section { margin-top: 30px; }
+section > h2 {
+  font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin: 0 0 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+section > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.card + .card { margin-top: 10px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.45; letter-spacing: -.02em; }
+.card p { margin: 6px 0; color: var(--ink-2); }
+.lead { color: var(--ink-2); margin: 0 0 4px; }
+
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 620px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.tile .name { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+.tile .v { font-size: 19px; font-weight: 750; letter-spacing: -.03em; line-height: 1.3; }
+.tile .c { font-size: 13px; font-weight: 650; }
+.tile svg { display: block; width: 100%; height: 26px; margin-top: 4px; }
+.tile svg polyline { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.tile.up svg polyline { stroke: var(--up); } .tile.down svg polyline { stroke: var(--down); } .tile.flat svg polyline { stroke: var(--muted); }
+
+.points { list-style: none; margin: 10px 0 0; padding: 0; }
+.points li { padding: 10px 0; border-top: 1px solid var(--line); }
+.points li:first-child { border-top: 0; padding-top: 4px; }
+.points b { display: block; margin-bottom: 2px; }
+.src { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.src a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+.issue .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+.issue dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+.issue dt { font-size: 12.5px; font-weight: 700; color: var(--muted); padding-top: 2px; white-space: nowrap; }
+.issue dd { margin: 0; color: var(--ink-2); }
+
+.yt dd > div { margin: 2px 0; }
+.yt .arrow { font-weight: 800; }
+.yt h3 a { text-decoration: none; }
+a.ts { font-size: 12px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.sector { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.sector:first-child { border-top: 0; padding-top: 0; }
+.sector .arrow { font-weight: 800; width: 18px; flex: none; text-align: center; }
+.sector b { display: block; }
+.sector .names { font-size: 12.5px; color: var(--muted); }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 12px; font-weight: 600; color: var(--muted); }
+td.r, th.r { text-align: right; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.sub { font-size: 12px; color: var(--muted); }
+.two { display: grid; gap: 10px; }
+@media (min-width: 620px) { .two { grid-template-columns: 1fr 1fr; } }
+.two .card + .card { margin-top: 0; }
+.card h4 { margin: 0 0 6px; font-size: 14px; }
+
+.event { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.event:first-child { border-top: 0; padding-top: 0; }
+.event .when { flex: none; width: 76px; font-size: 13px; color: var(--muted); }
+.event .imp3 { color: var(--up); font-weight: 700; }
+.event .result { font-size: 13px; margin-top: 2px; }
+
+.news li { margin: 6px 0; }
+.news a { text-decoration: none; }
+.news a:hover { text-decoration: underline; }
+
+footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+.archive li { padding: 10px 0; border-top: 1px solid var(--line); list-style: none; }
+.archive ul { padding: 0; margin: 0; }
+.archive a { text-decoration: none; display: block; }
+.archive .d { font-size: 13px; color: var(--muted); }</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="brand">k-ant-daily</span><nav><a href="index.html">최신</a><a href="archive.html">지난 브리핑</a></nav></div>
+
+<div class="dateline">12월 15일 (화) 장전 브리핑</div>
+<h1>뉴욕 1%대·반도체 3% 하락, 이번 주 마이크론·일본은행</h1>
+
+<ul class="tldr"><li>간밤 뉴욕 3대 지수가 모두 1%대 내렸고 필라델피아 반도체지수는 3.07% 떨어졌다. 엔비디아의 중국 수출 라이선스를 문제 삼는 미 상원의원들의 움직임이 보도됐고, 은행주와 브리스톨마이어스스퀴브(임상 실패)도 약했다.</li><li>오라클은 장 마감 뒤 시장 예상을 웃도는 분기 실적을 내 시간외에서 올랐다. 다만 연간 주당순이익 가이던스는 예상치를 소폭 밑돌았고, 대규모 투자 부담은 여전히 따져볼 거리다.</li><li>코스피는 직전 거래일 1.32% 반등했지만 외국인은 7거래일 연속 순매도했다. SK하이닉스의 20조원 자사주 매입이 오늘 끝나고, 17일 마이크론 실적과 18일 일본은행 결정이 이어진다.</li></ul>
+
+
+<section>
+  <h2>시장 숫자</h2>
+  <div class="tiles">
+    <div class="tile down">
+  <div class="name"><span>S&amp;P 500</span><span>12/14</span></div>
+  <div class="v n">6,984.58</div>
+  <div class="c n down">-81.59 (-1.15%)</div>
+  <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,3.7 2.0,3.7 4.1,5.5 6.1,5.5 8.1,4.3 10.2,6.2 12.2,6.6 14.2,7.2 16.3,6.7 18.3,5.0 20.3,3.4 22.4,2.0 24.4,2.5 26.4,3.7 28.5,2.2 30.5,2.4 32.5,2.4 34.6,5.1 36.6,4.3 38.6,6.9 40.7,6.0 42.7,5.3 44.7,3.9 46.8,6.8 48.8,8.0 50.8,6.4 52.9,5.0 54.9,4.3 56.9,5.0 59.0,9.4 61.0,10.6 63.1,9.7 65.1,6.0 67.1,16.3 69.2,15.6 71.2,10.3 73.2,11.2 75.3,8.1 77.3,9.0 79.3,9.9 81.4,14.4 83.4,16.7 85.4,17.3 87.5,21.8 89.5,30.0 91.5,19.9 93.6,21.0 95.6,21.6 97.6,18.1 99.7,16.6 101.7,14.8 103.7,14.9 105.8,14.7 107.8,18.1 109.8,20.4 111.9,19.3 113.9,19.3 115.9,25.8 118.0,25.2 120.0,27.7"/></svg>
+</div><div class="tile down">
+  <div class="name"><span>나스닥</span><span>12/14</span></div>
+  <div class="v n">23,308.75</div>
+  <div class="c n down">-279.21 (-1.18%)</div>
+  <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,4.7 2.0,4.0 4.1,5.7 6.1,5.7 8.1,5.0 10.2,6.4 12.2,6.5 14.2,6.2 16.3,6.1 18.3,4.3 20.3,2.7 22.4,2.0 24.4,2.3 26.4,4.3 28.5,3.3 30.5,4.0 32.5,4.2 34.6,7.1 36.6,7.0 38.6,10.2 40.7,8.6 42.7,8.6 44.7,7.0 46.8,10.9 48.8,11.2 50.8,10.0 52.9,8.3 54.9,7.9 56.9,10.0 59.0,14.2 61.0,15.7 63.1,14.5 65.1,12.5 67.1,20.5 69.2,19.0 71.2,15.2 73.2,16.2 75.3,14.0 77.3,14.6 79.3,15.8 81.4,19.4 83.4,20.4 85.4,19.8 87.5,22.9 89.5,30.0 91.5,21.7 93.6,23.7 95.6,24.6 97.6,21.5 99.7,19.5 101.7,17.7 103.7,18.4 105.8,17.9 107.8,21.2 109.8,23.2 111.9,22.1 113.9,21.9 115.9,26.0 118.0,24.5 120.0,26.1"/></svg>
+</div><div class="tile down">
+  <div class="name"><span>다우</span><span>12/14</span></div>
+  <div class="v n">48,499.55</div>
+  <div class="c n down">-494.33 (-1.01%)</div>
+  <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,9.0 2.0,10.0 4.1,11.9 6.1,12.8 8.1,10.2 10.2,12.1 12.2,12.8 14.2,15.2 16.3,15.1 18.3,13.7 20.3,13.2 22.4,11.9 24.4,13.7 26.4,13.4 28.5,11.1 30.5,10.1 32.5,11.1 34.6,11.3 36.6,8.3 38.6,9.3 40.7,9.5 42.7,6.6 44.7,4.7 46.8,4.6 48.8,8.1 50.8,7.3 52.9,7.3 54.9,6.7 56.9,7.4 59.0,10.5 61.0,9.4 63.1,10.4 65.1,2.0 67.1,11.9 69.2,13.1 71.2,7.2 73.2,8.0 75.3,6.7 77.3,7.7 79.3,7.4 81.4,11.4 83.4,16.0 85.4,19.0 87.5,24.9 89.5,30.0 91.5,22.2 93.6,19.9 95.6,19.1 97.6,15.9 99.7,15.6 101.7,15.0 103.7,13.3 105.8,13.8 107.8,16.0 109.8,17.8 111.9,16.1 113.9,16.1 115.9,24.6 118.0,25.4 120.0,28.1"/></svg>
+</div><div class="tile down">
+  <div class="name"><span>필라델피아 반도체</span><span>12/14</span></div>
+  <div class="v n">8,886.08</div>
+  <div class="c n down">-281.75 (-3.07%)</div>
+  <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,6.6 2.0,5.1 4.1,6.0 6.1,6.2 8.1,5.2 10.2,6.4 12.2,5.4 14.2,5.4 16.3,4.3 18.3,2.5 20.3,2.3 22.4,2.0 24.4,2.9 26.4,5.5 28.5,5.8 30.5,7.7 32.5,7.9 34.6,10.9 36.6,11.5 38.6,14.1 40.7,13.1 42.7,13.3 44.7,12.0 46.8,16.5 48.8,16.2 50.8,14.4 52.9,12.1 54.9,10.9 56.9,11.9 59.0,16.7 61.0,18.8 63.1,17.2 65.1,19.2 67.1,26.5 69.2,24.3 71.2,20.5 73.2,20.7 75.3,17.5 77.3,17.8 79.3,19.9 81.4,23.0 83.4,22.8 85.4,22.8 87.5,24.1 89.5,30.0 91.5,23.1 93.6,27.5 95.6,27.9 97.6,25.5 99.7,24.0 101.7,21.4 103.7,22.9 105.8,20.7 107.8,24.4 109.8,26.6 111.9,26.9 113.9,25.2 115.9,27.8 118.0,25.6 120.0,27.2"/></svg>
+</div>
+    <div class="tile up">
+  <div class="name"><span>코스피</span><span>12/14</span></div>
+  <div class="v n">5,131.24</div>
+  <div class="c n up">+66.92 (+1.32%)</div>
+  <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,6.3 2.0,6.3 4.1,4.2 6.1,2.9 8.1,2.7 10.2,2.0 12.2,4.2 14.2,4.5 16.3,4.9 18.3,3.3 20.3,2.9 22.4,3.6 24.4,5.3 26.4,7.3 28.5,10.2 30.5,14.3 32.5,14.6 34.6,19.9 36.6,18.6 38.6,17.4 40.7,20.0 42.7,17.8 44.7,20.2 46.8,20.0 48.8,20.9 50.8,18.9 52.9,14.6 54.9,15.4 56.9,17.9 59.0,16.4 61.0,18.8 63.1,18.4 65.1,21.9 67.1,25.7 69.2,26.2 71.2,23.6 73.2,22.0 75.3,22.4 77.3,23.0 79.3,25.3 81.4,26.8 83.4,25.7 85.4,24.8 87.5,28.0 89.5,29.9 91.5,26.4 93.6,30.0 95.6,29.8 97.6,27.4 99.7,23.8 101.7,23.1 103.7,22.3 105.8,20.4 107.8,23.6 109.8,23.8 111.9,22.6 113.9,23.4 115.9,22.3 118.0,25.7 120.0,24.9"/></svg>
+</div><div class="tile up">
+  <div class="name"><span>코스닥</span><span>12/14</span></div>
+  <div class="v n">734.17</div>
+  <div class="c n up">+26.29 (+3.71%)</div>
+  <svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,12.2 2.0,11.6 4.1,11.1 6.1,10.2 8.1,10.4 10.2,9.4 12.2,9.2 14.2,8.9 16.3,8.3 18.3,4.5 20.3,4.6 22.4,2.0 24.4,4.1 26.4,4.7 28.5,9.0 30.5,10.2 32.5,11.5 34.6,17.7 36.6,14.3 38.6,12.9 40.7,15.6 42.7,14.5 44.7,17.3 46.8,18.6 48.8,21.0 50.8,19.3 52.9,16.6 54.9,18.4 56.9,21.2 59.0,20.3 61.0,23.2 63.1,22.2 65.1,25.8 67.1,29.1 69.2,29.7 71.2,26.8 73.2,23.1 75.3,24.0 77.3,23.7 79.3,27.0 81.4,28.6 83.4,27.3 85.4,25.1 87.5,29.0 89.5,30.0 91.5,27.0 93.6,28.5 95.6,28.0 97.6,22.8 99.7,20.0 101.7,20.5 103.7,20.5 105.8,18.1 107.8,22.5 109.8,22.9 111.9,20.7 113.9,21.2 115.9,20.3 118.0,22.9 120.0,20.3"/></svg>
+</div>
+    <div class="tile down">
+  <div class="name"><span>원·달러 환율</span></div>
+  <div class="v n">1,325.50</div>
+  <div class="c n down">-2.00 (-0.15%)</div>
+  
+</div><div class="tile down">
+  <div class="name"><span>미 국채 10년</span></div>
+  <div class="v n">4.849</div>
+  <div class="c n down">-0.034 (-0.69%)</div>
+  
+</div><div class="tile up">
+  <div class="name"><span>WTI</span></div>
+  <div class="v n">77.52</div>
+  <div class="c n up">+0.32 (+0.41%)</div>
+  
+</div>
+  </div>
+  <p class="small">미국은 2026-12-14, 국내는 2026-12-14 종가. 출처 네이버 증권.</p>
+</section>
+
+<section>
+  <h2>간밤 미국</h2>
+  <div class="card"><p class="lead">미국 증시는 장 초반 반등을 지키지 못하고 3대 지수가 모두 1% 넘게 내렸다. S&amp;P 500은 7,000선 아래로 내려왔고, 필라델피아 반도체지수가 3.07% 떨어져 낙폭이 가장 컸다. 지난주부터 이어진 AI 인프라 자금조달 우려와 연준의 내년 추가 인상 전망 위에 엔비디아 수출 라이선스 보도, 은행주 약세가 더해졌다. 미 국채 10년물 금리는 4.85% 안팎으로 소폭 내렸다.</p>
+    <ul class="points"><li><b>엔비디아 중국 수출 라이선스 논란에 반도체 약세</b>워싱턴포스트 보도에 따르면 초당파 상원의원들이 러트닉 상무장관에게 엔비디아 AI 칩 수출을 즉각 단속하고 중국·동남아 판매 라이선스를 취소하라고 촉구할 계획이다. 이 보도에 나스닥 선물이 한때 하락 전환했고, 엔비디아는 장중 상승분을 지우고 3.07% 내렸다. 인텔(-5.11%), AMD(-2.80%), TSMC ADR(-2.35%), 마이크론(-2.26%)도 함께 밀렸다. 러트닉 장관은 이번 주 목요일 수출통제와 관련해 의회에서 증언한다.<div class="src"><a href="https://www.zerohedge.com/markets/nasdaq-futures-flip-red-washington-comes-nvidias-china-licenses-dollar-hits-2026-high-ahead" target="_blank" rel="noopener">ZeroHedge (워싱턴포스트 보도 인용) ↗</a> · <a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html" target="_blank" rel="noopener">Yahoo Finance ↗</a></div></li><li><b>은행주 하락 지속, 브리스톨마이어스는 임상 실패로 8%대 급락</b>JP모간(-2.91%), 뱅크오브아메리카(-2.36%), 웰스파고 등 대형 은행주가 2~3% 내렸다. CNBC는 글로벌 금융 시스템을 겨냥한 사이버 공격 우려 속에 최근 한 달간의 하락이 이어졌다고 전했고, KBW 은행지수는 약세장에 들어선 상태다. 브리스톨마이어스스퀴브는 존슨앤드존슨과 함께 개발 중인 항응고제 밀벡시안의 3상(뇌졸중 재발 예방)이 1차 목표를 달성하지 못했다고 발표한 뒤 8.40% 떨어졌다. 보잉(-5.44%)은 777X용 GE9X 엔진 설계를 다시 고쳐야 한다는 보도로 연내 인증 일정이 불투명해졌다.<div class="src"><a href="https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026" target="_blank" rel="noopener">StockTitan (CNBC 인용) ↗</a> · <a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html" target="_blank" rel="noopener">Yahoo Finance ↗</a></div></li><li><b>오라클, 예상 웃돈 실적에 시간외 상승</b>오라클은 장 마감 뒤 회계 2분기 실적을 발표했다. 조정 주당순이익 2.04달러(예상 1.89달러), 매출 220.9억달러(예상 약 213억달러)로 예상치를 넘었고, 클라우드 인프라 매출은 100.4억달러였다. 시간외 주가는 매체에 따라 2.8~6% 오른 것으로 집계됐다. 반면 연간 주당순이익 가이던스(8.10달러 이상)는 시장 예상(8.15달러)을 소폭 밑돌았고, 잉여현금흐름은 -244억달러로 대규모 설비투자 부담이 드러났다.<div class="src"><a href="https://finance.yahoo.com/markets/stocks/article/oracle-beats-on-earnings-and-revenue-210729373.html" target="_blank" rel="noopener">Yahoo Finance ↗</a> · <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262348498-oracle-q2-earnings-oci-free-cash-flow-tradingkey" target="_blank" rel="noopener">TradingKey ↗</a> · <a href="https://www.benzinga.com/markets/earnings/26/12/64145572/oracle-tops-q2-estimates-as-cloud-revenue-jumps-80" target="_blank" rel="noopener">Benzinga ↗</a></div></li></ul>
+  </div>
+  <div class="two" style="margin-top:10px">
+    <div class="card"><h4>거래대금 상위</h4><table><tbody>
+      <tr><td>MU <span class="sub">마이크론 테크놀로지</span><div class="sub">반도체</div></td><td class="r n down">-2.26%</td></tr><tr><td>NVDA <span class="sub">엔비디아</span><div class="sub">반도체</div></td><td class="r n down">-3.07%</td></tr><tr><td>ANT <span class="sub">앤트로픽</span><div class="sub">IT 서비스 및 컨설팅</div></td><td class="r n up">+1.29%</td></tr><tr><td>SPCX <span class="sub">스페이스X</span><div class="sub">무선 통신 서비스</div></td><td class="r n up">+1.51%</td></tr><tr><td>AAPL <span class="sub">애플</span><div class="sub">전화 및 소형 장치</div></td><td class="r n down">-1.77%</td></tr><tr><td>TSLA <span class="sub">테슬라</span><div class="sub">자동차 및 트럭 제조</div></td><td class="r n up">+3.84%</td></tr><tr><td>AVGO <span class="sub">브로드컴</span><div class="sub">반도체</div></td><td class="r n down">-0.76%</td></tr><tr><td>MSFT <span class="sub">마이크로소프트</span><div class="sub">소프트웨어</div></td><td class="r n down">-2.66%</td></tr>
+    </tbody></table></div>
+    <div class="card"><h4>상승률 상위 <span class="sub">(거래대금 2천만 달러 이상)</span></h4><table><tbody>
+      <tr><td>ESYN <span class="sub">에너신 글로벌</span><div class="sub">레스토랑 및 바</div></td><td class="r n up">+217.39%</td></tr><tr><td>GNLN <span class="sub">그린레인 홀딩스</span><div class="sub">식품 소매 및 유통</div></td><td class="r n up">+80.00%</td></tr><tr><td>MSAI <span class="sub">멀티센서 AI 홀딩스</span><div class="sub">전자 장비 및 부품</div></td><td class="r n up">+79.30%</td></tr><tr><td>BYSI <span class="sub">비욘드스프링</span><div class="sub">생명 공학 및 의학 연구</div></td><td class="r n up">+55.88%</td></tr><tr><td>EPSM <span class="sub">엡시움 엔터프라이즈</span><div class="sub">식품 소매 및 유통</div></td><td class="r n up">+47.27%</td></tr><tr><td>YAAS <span class="sub">요신 테크놀로지</span><div class="sub">소프트웨어</div></td><td class="r n up">+43.64%</td></tr><tr><td>PSQL <span class="sub">파스칼 홀딩</span><div class="sub">소프트웨어</div></td><td class="r n up">+29.73%</td></tr><tr><td>BRVE <span class="sub">브레이브하트 바이오</span><div class="sub">생명 공학 및 의학 연구</div></td><td class="r n up">+24.45%</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section>
+  <h2>국내 직전 장</h2>
+  <div class="card"><p class="lead">코스피는 11일 5.36% 급락 뒤 하루 만에 1.32% 반등해 5,131선에서 마감했고, 코스닥은 3.71% 올랐다. 코스피에서는 기관이 약 4,100억원을 순매수하며 반등을 이끌었지만 외국인은 약 9,600억원을 순매도해 7거래일 연속 매도를 이어갔다. 국제유가와 미 국채 금리 하락이 투자심리를 받쳤고, 오른 종목이 내린 종목의 세 배 가까이 됐다. 코스닥에서는 외국인과 기관이 함께 순매수했고 보안주가 거래대금 상위를 차지했다.</p>
+    <ul class="points"><li><b>AI 해킹 우려에 보안주 일제히 급등</b>엔키화이트햇과 샌즈랩이 상한가(30%)로 마감했고 한국전자인증(+29.88%), 안랩(+23.95%), 엑스게이트(+9.34%), 지니언스(+8.96%)도 크게 올랐다. 보안주는 코스닥 거래대금 상위권을 차지했다. 보도에 따르면 AI가 기존 암호체계를 무력화할 수 있다는 우려가 배경이다. 앤트로픽이 지난달 30일 AI로 양자내성암호(PQC)의 이론적 약점을 찾았다고 발표한 뒤 은행·카드·증권·공공기관으로 해킹 우려가 번졌다.<div class="src"><a href="https://www.etoday.co.kr/news/view/2660490" target="_blank" rel="noopener">이투데이 ↗</a> · <a href="https://www.ajunews.com/view/20261214092637547" target="_blank" rel="noopener">아주경제 ↗</a></div></li><li><b>국제유가 4개월 만의 최저에 항공주 강세</b>중동 긴장 완화 기대로 국제유가가 4개월 만의 최저 수준으로 내려가자 연료비 부담이 줄 것이라는 기대에 항공주가 올랐다. 에어부산(+17.03%), 트리니티항공(+17.04%), 진에어(+10.73%), 제주항공(+8.58%), 대한항공(+5.59%)이 상승했고 대한항공은 장중 52주 신고가를 기록했다. 미 하원이 의회 승인 없는 대이란 군사 행동을 제한하는 결의안을 통과시킨 점도 함께 거론됐다.<div class="src"><a href="https://www.hankyung.com/article/202612148211i" target="_blank" rel="noopener">한국경제 ↗</a> · <a href="https://www.fnnews.com/news/202612140921277156" target="_blank" rel="noopener">파이낸셜뉴스 ↗</a></div></li><li><b>외국인 7거래일 연속 순매도, 기관이 받쳤다</b>외국인은 이달 4일부터 7거래일 연속 코스피에서 순매도했다. SK하이닉스(+1.89%)와 삼성전자(-0.40%)가 거래대금 1·2위였고 두 종목 거래대금이 5조원을 넘었다. 삼성SDI는 6.50% 올랐지만 상승 이유는 확인되지 않았다.<div class="src"><a href="https://www.polinews.co.kr/news/articleView.html?idxno=750708" target="_blank" rel="noopener">폴리뉴스 ↗</a> · <a href="https://ajunews.com/view/20261214154908451" target="_blank" rel="noopener">아주경제 ↗</a></div></li></ul>
+  </div>
+  
+  <div class="card" style="margin-top:10px"><h4>투자자별 순매수 <span class="sub">(억원)</span></h4><table>
+    <thead><tr><th></th><th class="r">외국인</th><th class="r">기관</th><th class="r">개인</th><th class="r">거래대금</th></tr></thead><tbody>
+    <tr><td>코스피</td>
+      <td class="r n down">-9,626</td><td class="r n up">+4,125</td><td class="r n down">-3,869</td>
+      <td class="r n">12.78조</td></tr><tr><td>코스닥</td>
+      <td class="r n up">+1,352</td><td class="r n up">+857</td><td class="r n down">-2,145</td>
+      <td class="r n">6.81조</td></tr>
+  </tbody></table>
+  <div class="sub">코스피 상승 641 · 보합 38 · 하락 231</div><div class="sub">코스닥 상승 1287 · 보합 76 · 하락 394</div>
+  </div>
+  <div class="two" style="margin-top:10px">
+    <div class="card"><h4>거래대금 상위</h4><table><tbody>
+      <tr><td>SK하이닉스 <span class="sub">30,924억</span></td><td class="r n up">+1.89%</td></tr><tr><td>삼성전자 <span class="sub">27,162억</span></td><td class="r n down">-0.40%</td></tr><tr><td>엔키화이트햇 <span class="sub">3,988억</span></td><td class="r n up">+30.00%</td></tr><tr><td>삼성전자우 <span class="sub">3,645억</span></td><td class="r n up">+0.88%</td></tr><tr><td>안랩 <span class="sub">3,062억</span></td><td class="r n up">+23.95%</td></tr><tr><td>삼성SDI <span class="sub">2,618억</span></td><td class="r n up">+6.50%</td></tr><tr><td>삼성전기 <span class="sub">2,581억</span></td><td class="r n up">+1.34%</td></tr><tr><td>SK스퀘어 <span class="sub">2,142억</span></td><td class="r n up">+0.74%</td></tr>
+    </tbody></table></div>
+    <div class="card"><h4>상승률 상위 <span class="sub">(거래대금 30억 이상)</span></h4><table><tbody>
+      <tr><td>유니켐 <span class="sub">79억</span></td><td class="r n up">+22.64%</td></tr><tr><td>엠앤씨솔루션 <span class="sub">53억</span></td><td class="r n up">+20.67%</td></tr><tr><td>태양금속 <span class="sub">88억</span></td><td class="r n up">+20.58%</td></tr><tr><td>진양화학 <span class="sub">86억</span></td><td class="r n up">+20.00%</td></tr><tr><td>트리니티항공 <span class="sub">38억</span></td><td class="r n up">+17.04%</td></tr><tr><td>에어부산 <span class="sub">78억</span></td><td class="r n up">+17.03%</td></tr><tr><td>삼양바이오팜 <span class="sub">44억</span></td><td class="r n up">+14.74%</td></tr><tr><td>삼아알미늄 <span class="sub">174억</span></td><td class="r n up">+12.81%</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+
+<section>
+  <h2>오늘 눈여겨볼 이슈</h2>
+  <div class="card issue">
+    <div class="tags"><span class="tag">반도체</span><span class="tag">수출통제</span><span class="tag">미국</span></div>
+    <h3>엔비디아 중국·동남아 수출 라이선스 취소 압박</h3>
+    <dl><dt>무슨 일</dt><dd>워싱턴포스트는 초당파 상원의원들이 러트닉 상무장관에게 엔비디아 AI 칩 수출 단속과 중국·동남아 판매 라이선스 취소를 촉구할 계획이라고 보도했다. 엔비디아는 3.07%, 필라델피아 반도체지수는 3.07% 내렸다.</dd><dt>왜 중요</dt><dd>엔비디아는 AI 반도체 수요를 가늠하는 대표 종목이고, 수출 경로가 막히면 HBM 등 메모리 공급망까지 영향이 이어질 수 있다. 국내 증시에서 반도체 투톱 비중이 커 미국 반도체 약세가 지수에 바로 반영되는 구조다.</dd><dt>볼 것</dt><dd>이번 주 목요일(현지) 러트닉 장관의 수출통제 관련 의회 증언, 상원의원들의 서한이 실제로 공개되는지 확인할 필요가 있다. 오늘 장에서는 SK하이닉스·삼성전자의 외국인 수급이 변수다.</dd></dl>
+    <div class="src"><a href="https://www.zerohedge.com/markets/nasdaq-futures-flip-red-washington-comes-nvidias-china-licenses-dollar-hits-2026-high-ahead" target="_blank" rel="noopener">ZeroHedge (워싱턴포스트 보도 인용) ↗</a> · <a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html" target="_blank" rel="noopener">Yahoo Finance ↗</a></div>
+  </div><div class="card issue">
+    <div class="tags"><span class="tag">AI</span><span class="tag">반도체</span><span class="tag">실적</span></div>
+    <h3>오라클 다음은 마이크론, AI 투자 지속성 시험대</h3>
+    <dl><dt>무슨 일</dt><dd>오라클은 매출·이익이 예상을 웃돌아 시간외에서 올랐지만, 잉여현금흐름이 -244억달러로 대규모 설비투자 부담이 드러났다. 마이크론은 17일(현지) 장 마감 뒤 회계 1분기 실적을 발표한다.</dd><dt>왜 중요</dt><dd>최근 미국·한국 증시 조정의 주된 이유가 AI 인프라 투자 자금조달에 대한 의문이었다. 오라클은 투자 부담, 마이크론은 메모리 수요를 보여주는 실적이라 국내 반도체 업황을 읽는 단서가 된다.</dd><dt>볼 것</dt><dd>오라클 시간외 상승이 정규장에서 유지되는지, 마이크론 실적 발표(한국 18일 새벽)에서 메모리 가격·수요 관련 가이던스를 확인할 필요가 있다.</dd></dl>
+    <div class="src"><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262348498-oracle-q2-earnings-oci-free-cash-flow-tradingkey" target="_blank" rel="noopener">TradingKey ↗</a> · <a href="https://finance.yahoo.com/markets/stocks/article/oracle-beats-on-earnings-and-revenue-210729373.html" target="_blank" rel="noopener">Yahoo Finance ↗</a> · <a href="https://n.news.naver.com/mnews/article/003/0014383065" target="_blank" rel="noopener">뉴시스 ↗</a> · <a href="https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026" target="_blank" rel="noopener">마이크론 실적 일정 ↗</a></div>
+  </div><div class="card issue">
+    <div class="tags"><span class="tag">수급</span><span class="tag">반도체</span><span class="tag">자사주</span></div>
+    <h3>SK하이닉스 20조원 자사주 매입 오늘 종료</h3>
+    <dl><dt>무슨 일</dt><dd>코스피의 수급 버팀목 역할을 해온 SK하이닉스의 20조원 규모 자사주 매입이 15일 끝난다. 외국인은 이달 4일부터 7거래일 연속 코스피를 순매도했다.</dd><dt>왜 중요</dt><dd>개인과 외국인의 매도가 이어지는 가운데 확정된 매수 주체 하나가 빠지면 대형 반도체주 중심으로 수급 공백이 생길 수 있다는 지적이 나온다.</dd><dt>볼 것</dt><dd>자사주 매입 종료 이후 SK하이닉스와 코스피의 외국인·기관 순매수 흐름을 확인할 필요가 있다.</dd></dl>
+    <div class="src"><a href="https://n.news.naver.com/mnews/article/015/0005365664" target="_blank" rel="noopener">한국경제 ↗</a> · <a href="https://n.news.naver.com/mnews/article/215/0001276199" target="_blank" rel="noopener">한국경제TV ↗</a> · <a href="https://www.polinews.co.kr/news/articleView.html?idxno=750708" target="_blank" rel="noopener">폴리뉴스 ↗</a></div>
+  </div><div class="card issue">
+    <div class="tags"><span class="tag">일본</span><span class="tag">금리</span><span class="tag">환율</span></div>
+    <h3>일본은행 18일 금리 결정, 1995년 이후 최고 수준 관측</h3>
+    <dl><dt>무슨 일</dt><dd>닛케이와 지지통신은 일본은행이 17~18일 회의에서 정책금리를 1.25%에서 1.50%로 올릴 것이라고 보도했다. 1995년 이후 가장 높은 수준이며 올해 세 번째 인상이다.</dd><dt>왜 중요</dt><dd>2024년에는 엔 캐리 트레이드 청산으로 국내 증시가 급락한 적이 있다. 이번에는 미국도 긴축 중이라 엔화가 급격히 강해지기 어렵다는 분석도 있지만, 외국인 매도가 이어지는 시점이라 환율·수급 변수가 된다.</dd><dt>볼 것</dt><dd>18일 결정 내용과 추가 인상 신호, 이후 엔화·원화 움직임을 확인할 필요가 있다.</dd></dl>
+    <div class="src"><a href="https://asia.nikkei.com/economy/bank-of-japan/boj-to-raise-its-policy-rate-to-1.5-next-week" target="_blank" rel="noopener">Nikkei Asia ↗</a> · <a href="https://jen.jiji.com/business/economy/2026121001130/" target="_blank" rel="noopener">Jiji Press ↗</a> · <a href="https://n.news.naver.com/mnews/article/421/0009344795" target="_blank" rel="noopener">뉴스1 ↗</a></div>
+  </div><div class="card issue">
+    <div class="tags"><span class="tag">보안</span><span class="tag">은행</span><span class="tag">AI</span></div>
+    <h3>AI 해킹 우려, 미국 은행주와 국내 보안주에 동시 반영</h3>
+    <dl><dt>무슨 일</dt><dd>CNBC는 글로벌 금융 시스템을 겨냥한 사이버 공격 우려 속에 미국 은행주가 한 달째 약세라고 전했다. 국내에서는 AI가 기존 암호체계를 무력화할 수 있다는 우려로 보안주가 상한가를 포함해 일제히 급등했다.</dd><dt>왜 중요</dt><dd>같은 우려가 미국에서는 금융주 매도로, 한국에서는 보안주 매수로 나타나고 있다. 테마성 급등은 변동성이 크다.</dd><dt>볼 것</dt><dd>금융권 해킹 사고나 당국 대응 같은 실제 사건이 나오는지, 보안주 거래대금이 이어지는지 확인할 필요가 있다.</dd></dl>
+    <div class="src"><a href="https://www.stocktitan.net/articles/stock-market-today-live-december-14-2026" target="_blank" rel="noopener">StockTitan (CNBC 인용) ↗</a> · <a href="https://www.etoday.co.kr/news/view/2660490" target="_blank" rel="noopener">이투데이 ↗</a></div>
+  </div><div class="card issue">
+    <div class="tags"><span class="tag">금리</span><span class="tag">환율</span><span class="tag">물가</span></div>
+    <h3>연준 추가 인상 전망과 강달러, 오늘 밤 미 PPI</h3>
+    <dl><dt>무슨 일</dt><dd>연준은 9일 기준금리를 0.25%p 올렸고 점도표는 내년 두 차례 추가 인상을 시사했다. 무살렘 세인트루이스 연은 총재는 금리가 여전히 낮다며 추가 인상이 필요하다고 말했다. 달러지수는 장중 105.9까지 올라 106선에 다가섰다.</dd><dt>왜 중요</dt><dd>고금리 장기화 전망은 AI 투자 자금조달 부담과 맞물려 기술주 밸류에이션을 누르고 있다. 강달러는 외국인 국내 주식 매도와 원화 흐름에 영향을 준다.</dd><dt>볼 것</dt><dd>오늘 밤 22시 30분 발표되는 미국 11월 생산자물가(PPI)가 인상 이후 물가 흐름을 어떻게 보여주는지, 달러지수 106선 돌파 여부를 확인할 필요가 있다.</dd></dl>
+    <div class="src"><a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html" target="_blank" rel="noopener">Yahoo Finance ↗</a> · <a href="https://n.news.naver.com/mnews/article/215/0001276209" target="_blank" rel="noopener">한국경제TV ↗</a> · <a href="https://www.bls.gov/schedule/news_release/ppi.htm" target="_blank" rel="noopener">BLS PPI 일정 ↗</a></div>
+  </div><div class="card issue">
+    <div class="tags"><span class="tag">무역</span><span class="tag">미중</span><span class="tag">관세</span></div>
+    <h3>G20 정상회의 개막, 미·중 무역 휴전 연장 여부</h3>
+    <dl><dt>무슨 일</dt><dd>G20 정상회의가 미국 마이애미에서 개막했다. 미국의 고율 관세, 첨단 기술을 둘러싼 미·중 경쟁 속에 미·중 무역 휴전 연장 여부가 최대 관심사다.</dd><dt>왜 중요</dt><dd>무역 휴전이 연장되지 않으면 관세·수출통제 불확실성이 다시 커져 반도체·수출주 전반에 영향을 줄 수 있다.</dd><dt>볼 것</dt><dd>회의 기간 미·중 정상 간 합의나 공동 발표가 나오는지 확인할 필요가 있다.</dd></dl>
+    <div class="src"><a href="https://n.news.naver.com/mnews/article/277/0005856232" target="_blank" rel="noopener">아시아경제 ↗</a> · <a href="https://n.news.naver.com/mnews/article/215/0001276206" target="_blank" rel="noopener">한국경제TV ↗</a></div>
+  </div>
+</section>
+
+
+
+<section>
+  <h2>유튜버들은 뭐라 했나</h2>
+  <p class="small" style="margin-top:0">영상 자막을 Claude가 요약했습니다. 화자 개인의 의견이고, 자동 자막이라 틀린 부분이 있을 수 있습니다. 시각을 누르면 그 장면부터 재생됩니다.</p>
+  <div class="card issue yt">
+    <div class="tags"><span class="tag">머니코믹스</span><span class="sub">12/14 21:10 · 122분</span></div>
+    <h3><a href="https://www.youtube.com/watch?v=3uHO1Kah18E" target="_blank" rel="noopener">황동현 &#39;코스피 Top 10, 1년간 어떻게 바뀌었나?&#39;ㅣ곽상준 &#39;역대급 변동성 26년, 27년은 어떻게 대응할까&#39;</a></h3>
+    <p class="lead"><b>코스피 고점 대비 반토막, 분할매수로 버티며 2027년 반등 기대</b></p>
+    <p>슈카는 코스피가 고점 9,300 대비 절반 가까이 밀린 지금이 펀더멘털로 볼 때 접근할 만한 구간이라고 봤고, 4,000까지 갈 수도 있지만 결국 5,000선은 돌아올 것으로 보고 나눠 산다고 말했다. 다만 금리가 시장 방향을 정하는데 미국이 내년에도 인상 기조라 부담이 남아 있다고 했고, CES·JP모건 헬스케어·삼성전자 주주환원 발표가 몰린 1월을 중요한 시기로 꼽았다. 곽상준 대표는 미국은 연준의 금리 인상 기조와 스페이스X·앤트로픽·오픈AI 등 대형 상장 물량이 부담이지만, 한국은 이미 많이 빠졌고 제도 변화와 생산적 금융 ISA 같은 자금 유입이 있어 2027년에 2025년 같은 밸류업 장세가 다시 올 것으로 봤다. 그는 높은 금리가 오래 이어지면 네오클라우드 쪽부터 문제가 생길 가능성이 크다고 경고했다.</p>
+    <dl>
+      <dt>레벨</dt><dd><div>코스피 <b>하단 4,000</b> <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=669s" target="_blank" rel="noopener">11:09</a></div><div>코스피 <b>지지 5,000</b> <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=1037s" target="_blank" rel="noopener">17:17</a></div><div>미국 기준금리 <b>기타 4% 중반</b> <span class="sub">내년 후반까지</span> <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=5662s" target="_blank" rel="noopener">94:22</a></div></dd>
+      <dt>업종</dt><dd><div><span class="arrow up">▲</span> <b>바이오</b> 황동현은 미국 헬스케어와 벌어졌던 한국 바이오가 내년 상반기에 따라갈 것으로 봤고, 곽상준 대표도 이미 많이 빠져 추가 하락 여지가 적다고 했다. 반면 슈카는 AI 시대에 빅파마가 이익을 독식할 수 있다는 걱정을 내놓았다. <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=2321s" target="_blank" rel="noopener">38:41</a></div><div><span class="arrow up">▲</span> <b>저PBR 대형주</b> 곽상준 대표는 저PBR 종목이 일본처럼 회복하되 기관이 먼저 살 수 있는 대형주부터 오를 것으로 봤다. <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=6331s" target="_blank" rel="noopener">105:31</a></div><div><span class="arrow up">▲</span> <b>지주사</b> 곽상준 대표는 은행을 뺀 금융과 함께 지주사를 보라고 했고, 이미 오르기 시작했다고 말했다. <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=6301s" target="_blank" rel="noopener">105:01</a></div><div><span class="arrow down">▼</span> <b>은행</b> 곽상준 대표는 은행 지주가 나쁘지는 않지만 이미 시세가 많이 나 예전만큼 좋지 않을 것으로 봤다. <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=6301s" target="_blank" rel="noopener">105:01</a></div></dd>
+      <dt>종목</dt><dd><div><b>삼성전자</b> 이날 외국인이 약 1조 원을 순매도했다고 전했고, 슈카는 1월 말 추가 주주환원 발표가 상반기 흐름을 가를 수 있는 규모라고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=153s" target="_blank" rel="noopener">2:33</a></div><div><b>SK하이닉스</b> 외국인이 오랜만에 순매수했지만 자사주 매입이 끝난 점이 걸린다고 짚었다. <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=2228s" target="_blank" rel="noopener">37:08</a></div><div><b>현대차</b> 곽상준 대표는 소프트웨어와 주행 보조 경쟁력이 약하다고 비판하면서도, 배당수익률 약 6%에 주가가 빠져 가격 부담은 없고 컴퓨팅 파워 발전으로 자율주행을 따라잡을 수 있다고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=5201s" target="_blank" rel="noopener">86:41</a></div><div><b>메리츠금융지주</b> 곽상준 대표는 크게 오른 이 종목과 비슷한 구조의 종목을 찾아보라고 했다. <a class="ts" href="https://www.youtube.com/watch?v=3uHO1Kah18E&t=6269s" target="_blank" rel="noopener">104:29</a></div></dd>
+      <dt>매매 태도</dt><dd>레버리지는 쓰지 말고 시장이 밀릴 때 나눠 사며 버틴다(슈카). 저PBR 대형주부터 살펴본다(곽상준).</dd>
+    </dl>
+    <div class="src">자막 주의: 곽상준 대표가 언급한 금융당국 인사(&#39;긴 김용범&#39;, &#39;롱용범&#39;)와 중국 수출 통제 관련 사건명은 자동 자막이 불분명해 요약에서 뺐다.</div>
+  </div>
+</section>
+
+
+
+<section>
+  <h2>업종·테마 흐름</h2>
+  <div class="card"><div class="sector">
+    <span class="arrow down">▼</span>
+    <div><b>반도체</b>미국에서는 엔비디아 수출 라이선스 보도로 필라델피아 반도체지수가 3.07% 내렸고 인텔·AMD·마이크론·TSMC ADR이 함께 밀렸다. 직전 국내 장에서는 SK하이닉스가 오르고 삼성전자가 소폭 내려 엇갈렸다.<div class="names">NVDA · INTC · AMD · MU · SK하이닉스 · 삼성전자</div></div>
+  </div><div class="sector">
+    <span class="arrow up">▲</span>
+    <div><b>보안</b>AI 해킹 우려로 국내 보안주가 상한가를 포함해 일제히 급등했고 코스닥 거래대금 상위를 차지했다.<div class="names">엔키화이트햇 · 안랩 · 한국전자인증 · 샌즈랩 · 지니언스 · 엑스게이트</div></div>
+  </div><div class="sector">
+    <span class="arrow up">▲</span>
+    <div><b>항공</b>국제유가가 4개월 만의 최저 수준으로 내려가 연료비 부담 완화 기대에 항공주가 올랐다. 대한항공은 장중 52주 신고가를 기록했다.<div class="names">대한항공 · 진에어 · 제주항공 · 에어부산</div></div>
+  </div><div class="sector">
+    <span class="arrow down">▼</span>
+    <div><b>미국 은행</b>사이버 공격 우려와 경기 우려 속에 대형 은행주가 2~3% 내렸고 KBW 은행지수는 약세장에 들어섰다.<div class="names">JPM · BAC · WFC</div></div>
+  </div><div class="sector">
+    <span class="arrow flat">◆</span>
+    <div><b>제약·바이오</b>미국에서는 브리스톨마이어스스퀴브가 밀벡시안 3상 실패로 8.40% 떨어졌다. 국내에서는 에이비엘바이오(+25.32%), 알테오젠(+8.83%)이 거래대금 상위에서 크게 올랐으나 이유는 확인되지 않았다.<div class="names">BMY · 에이비엘바이오 · 알테오젠</div></div>
+  </div></div>
+</section>
+
+
+<section>
+  <h2>다가오는 일정</h2>
+  <div class="card">
+  <div class="event">
+    <div class="when n ">12/15</div>
+    <div><b>미 11월 PPI 발표</b><div class="sub">8:30 ET (한국 22:30). 12월 FOMC 금리 인상 이후 첫 생산자물가.</div>
+      <div>연준 인상 이후 첫 생산자물가. 인상 뒤 물가 흐름과 금리 경로를 확인하는 자리다.</div>
+      
+      <div class="src"><a href="https://www.bls.gov/schedule/news_release/ppi.htm" target="_blank" rel="noopener">출처 ↗</a></div>
+    </div>
+  </div><div class="event">
+    <div class="when n imp3">12/17</div>
+    <div><b>마이크론 회계 1분기 실적 발표</b><div class="sub">미 장 마감 후, 컨퍼런스콜 2:30 p.m. MT (한국 12/18 06:30). AI 메모리 수요의 시험대로 꼽힘.</div>
+      <div>오라클에 이은 AI 인프라 실적. 메모리 수요·가격 가이던스가 국내 반도체 투톱에 바로 연결된다. 같은 주 일본은행 결정(18일)도 겹친다.</div>
+      
+      <div class="src"><a href="https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026" target="_blank" rel="noopener">출처 ↗</a></div>
+    </div>
+  </div><div class="event">
+    <div class="when n ">12/23</div>
+    <div><b>미 11월 PCE 물가 (개인소비지출)</b><div class="sub">Fed 선호 물가지표. 8:30 ET (한국 22:30). 연말 정책 경로 재확인.</div>
+      <div>연준이 선호하는 물가지표. 내년 추가 인상 전망이 유지되는지 가늠할 수 있다.</div>
+      
+      <div class="src"><a href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener">출처 ↗</a></div>
+    </div>
+  </div><div class="event">
+    <div class="when n ">12/25</div>
+    <div><b>크리스마스 휴장 (금)</b><div class="sub">12/25~12/27 3일 연휴. 12/28(월) 개장.</div>
+      
+      
+      <div class="src"><a href="https://www.calendarlabs.com/krx-market-holidays-2026/" target="_blank" rel="noopener">출처 ↗</a></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section>
+  <h2>주요 뉴스 제목</h2>
+  <div class="card"><ul class="news" style="margin:0;padding-left:18px">
+    <li><a href="https://n.news.naver.com/mnews/article/277/0005856257" target="_blank" rel="noopener">월마트 가문 22조 운용하니…슈퍼리치에 줄 선 글로벌 PE[패밀리오피스의 부상]②</a> <span class="sub">아시아경제</span></li><li><a href="https://n.news.naver.com/mnews/article/215/0001276211" target="_blank" rel="noopener">AI 거품론에 흔들리는 뉴욕증시…골드만삭스 “연말 전 담아야 할 5대 종목은?” [ 한경, 월가 IB리포트 ]</a> <span class="sub">한국경제TV</span></li><li><a href="https://n.news.naver.com/mnews/article/119/0003166371" target="_blank" rel="noopener">찬바람 불 땐 배당주?…‘13월의 월급’ 제대로 챙기려면[겨울엔 이거지]</a> <span class="sub">데일리안</span></li><li><a href="https://n.news.naver.com/mnews/article/215/0001276209" target="_blank" rel="noopener">달러 인덱스 106선 육박…‘칩 달러’ 시대 열렸다 [글로벌 머니플로우]</a> <span class="sub">한국경제TV</span></li><li><a href="https://n.news.naver.com/mnews/article/119/0003166369" target="_blank" rel="noopener">삼전닉스 내년 물량 완판이라더니…AI 투자 &#39;돈줄&#39; 괜찮나</a> <span class="sub">데일리안</span></li><li><a href="https://n.news.naver.com/mnews/article/008/0005455303" target="_blank" rel="noopener">살 땐 &#39;비싸게&#39;, 팔 땐 &#39;싸게&#39;…증권사 옥죄는 교육세, 개미 지갑 노린다</a> <span class="sub">머니투데이</span></li><li><a href="https://n.news.naver.com/mnews/article/215/0001276206" target="_blank" rel="noopener">G20 정상회의 개막...美中 무역 휴전 연장 여부 주목-[굿모닝 글로벌 이슈]</a> <span class="sub">한국경제TV</span></li><li><a href="https://n.news.naver.com/mnews/article/018/0006425354" target="_blank" rel="noopener">앤트로픽, 목표가 리포트 발간 제한 기간 해제…월가 40% 상승 여력 전망[MUSTK KNOW5]</a> <span class="sub">이데일리</span></li><li><a href="https://n.news.naver.com/mnews/article/018/0006425352" target="_blank" rel="noopener">나스닥 1.2%↓…AI·은행 불안에 뒷심 잃었다[월스트리트in]</a> <span class="sub">이데일리</span></li><li><a href="https://n.news.naver.com/mnews/article/215/0001276202" target="_blank" rel="noopener">시총 3조달러도 무너졌다…美증시 3대지수 1%대 동반 하락</a> <span class="sub">한국경제TV</span></li>
+  </ul></div>
+</section>
+
+<footer>
+  숫자는 네이버 증권, 글은 Claude가 공개 뉴스를 바탕으로 정리했습니다. 유튜버 요약은 각 영상의 자막을 정리한 것입니다. 사실 정리이며 투자 권유가 아닙니다.<br>
+  생성 2026-12-15 07:30 KST · <a href="archive.html">지난 브리핑</a>
+</footer>
+</div>
+</body>
+</html>
