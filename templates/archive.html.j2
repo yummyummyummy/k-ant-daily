@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지난 브리핑 · k-ant-daily</title>
+<style>{% include "_style.css.j2" %}</style>
+</head>
+<body>
+<div class="wrap archive">
+<div class="top"><span class="brand">k-ant-daily</span><nav><a href="index.html">최신</a></nav></div>
+<h1>지난 브리핑</h1>
+<ul>
+{% for r in reports %}<li><a href="{{ r.date }}.html"><span class="d n">{{ r.date | label }}</span><br>{{ r.headline }}</a></li>{% endfor %}
+</ul>
+</div>
+</body>
+</html>

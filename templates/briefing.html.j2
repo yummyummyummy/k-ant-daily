@@ -1,0 +1,134 @@
+{%- macro sources(list) -%}
+{%- set ok = (list or []) | selectattr("url") | list -%}
+{%- if ok -%}<div class="src">{% for s in ok %}{% if s.url | url %}{% if not loop.first %} · {% endif %}<a href="{{ s.url | url }}" target="_blank" rel="noopener">{{ s.label or "출처" }} ↗</a>{% endif %}{% endfor %}</div>{%- endif -%}
+{%- endmacro -%}
+{%- macro tile(i, unit="") -%}
+<div class="tile {{ i.pct | dir }}">
+  <div class="name"><span>{{ i.name }}</span>{% if i.date %}<span>{{ i.date[5:] | replace("-", "/") }}</span>{% endif %}</div>
+  <div class="v n">{{ i.close | num(3 if i.close < 10 else 2) }}{{ unit }}</div>
+  <div class="c n {{ i.pct | dir }}">{{ i.change | signed(3 if i.close < 10 else 2) }} ({{ i.pct | signed(2, "%") }})</div>
+  {% if i.closes %}{{ sparkline(i.closes) | safe }}{% endif %}
+</div>
+{%- endmacro -%}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ b.headline if b else "장전 브리핑" }} · {{ today | label }}</title>
+<meta property="og:title" content="{{ today | label }} 장전 브리핑 — {{ b.headline if b else '숫자 요약' }}">
+<meta property="og:description" content="{{ (b.tldr | join(' / ')) if b else '간밤 미국 · 국내 수급 · 오늘 볼 일정' }}">
+<meta property="og:type" content="article">
+<style>{% include "_style.css.j2" %}</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="brand">k-ant-daily</span><nav><a href="index.html">최신</a><a href="archive.html">지난 브리핑</a></nav></div>
+
+<div class="dateline">{{ today | label }} 장전 브리핑</div>
+<h1>{{ b.headline if b else "오늘의 숫자" }}</h1>
+{% if b %}
+<ul class="tldr">{% for t in b.tldr %}<li>{{ t }}</li>{% endfor %}</ul>
+{% else %}
+<div class="warn">오늘은 요약 글을 만들지 못해 숫자와 뉴스 제목만 싣습니다. ({{ problem }})</div>
+{% endif %}
+
+<section>
+  <h2>시장 숫자</h2>
+  <div class="tiles">
+    {% for i in d.us.indices %}{{ tile(i) }}{% endfor %}
+    {% for i in d.kr.indices %}{{ tile(i) }}{% endfor %}
+    {% for m in d.macro %}{{ tile(m) }}{% endfor %}
+  </div>
+  <p class="small">미국은 {{ d.us.indices[0].date if d.us.indices else "-" }}, 국내는 {{ d.kr.indices[0].date if d.kr.indices else "-" }} 종가. 출처 네이버 증권.</p>
+</section>
+
+<section>
+  <h2>간밤 미국</h2>
+  {% if b %}<div class="card"><p class="lead">{{ b.us.summary }}</p>
+    {% if b.us.points %}<ul class="points">{% for p in b.us.points %}<li><b>{{ p.title }}</b>{{ p.body }}{{ sources(p.sources) }}</li>{% endfor %}</ul>{% endif %}
+  </div>{% endif %}
+  <div class="two" style="margin-top:10px">
+    <div class="card"><h4>거래대금 상위</h4><table><tbody>
+      {% for s in us_value %}<tr><td>{{ s.symbol }} <span class="sub">{{ s.name }}</span><div class="sub">{{ s.industry or "" }}</div></td><td class="r n {{ s.pct | dir }}">{{ s.pct | signed(2, "%") }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    <div class="card"><h4>상승률 상위 <span class="sub">(거래대금 2천만 달러 이상)</span></h4><table><tbody>
+      {% for s in us_gainers %}<tr><td>{{ s.symbol }} <span class="sub">{{ s.name }}</span><div class="sub">{{ s.industry or "" }}</div></td><td class="r n up">{{ s.pct | signed(2, "%") }}</td></tr>{% else %}<tr><td class="sub">해당 종목 없음</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</section>
+
+<section>
+  <h2>국내 직전 장</h2>
+  {% if b %}<div class="card"><p class="lead">{{ b.kr.summary }}</p>
+    {% if b.kr.points %}<ul class="points">{% for p in b.kr.points %}<li><b>{{ p.title }}</b>{{ p.body }}{{ sources(p.sources) }}</li>{% endfor %}</ul>{% endif %}
+  </div>{% endif %}
+  {% set flows = d.kr.indices | selectattr("flows_eok") | list %}
+  {% if flows %}<div class="card" style="margin-top:10px"><h4>투자자별 순매수 <span class="sub">(억원)</span></h4><table>
+    <thead><tr><th></th><th class="r">외국인</th><th class="r">기관</th><th class="r">개인</th><th class="r">거래대금</th></tr></thead><tbody>
+    {% for i in flows %}<tr><td>{{ i.name }}</td>
+      {% for k in ("foreign", "institution", "individual") %}<td class="r n {{ i.flows_eok[k] | dir }}">{{ i.flows_eok[k] | signed(0) }}</td>{% endfor %}
+      <td class="r n">{{ i.value_jo }}조</td></tr>{% endfor %}
+  </tbody></table>
+  {% for i in d.kr.indices if i.breadth %}<div class="sub">{{ i.name }} 상승 {{ i.breadth.riseCount + i.breadth.upperCount }} · 보합 {{ i.breadth.steadyCount }} · 하락 {{ i.breadth.fallCount + i.breadth.lowerCount }}</div>{% endfor %}
+  </div>{% endif %}
+  <div class="two" style="margin-top:10px">
+    <div class="card"><h4>거래대금 상위</h4><table><tbody>
+      {% for s in kr_value %}<tr><td>{{ s.name }} <span class="sub">{{ s.value_eok | num(0) }}억</span></td><td class="r n {{ s.pct | dir }}">{{ s.pct | signed(2, "%") }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    <div class="card"><h4>상승률 상위 <span class="sub">(거래대금 30억 이상)</span></h4><table><tbody>
+      {% for s in kr_gainers %}<tr><td>{{ s.name }} <span class="sub">{{ s.value_eok | num(0) }}억</span></td><td class="r n up">{{ s.pct | signed(2, "%") }}</td></tr>{% else %}<tr><td class="sub">해당 종목 없음</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</section>
+
+{% if b and b.issues %}
+<section>
+  <h2>오늘 눈여겨볼 이슈</h2>
+  {% for i in b.issues %}<div class="card issue">
+    {% if i.tags %}<div class="tags">{% for t in i.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+    <h3>{{ i.title }}</h3>
+    <dl><dt>무슨 일</dt><dd>{{ i.what }}</dd><dt>왜 중요</dt><dd>{{ i.why }}</dd><dt>볼 것</dt><dd>{{ i.watch }}</dd></dl>
+    {{ sources(i.sources) }}
+  </div>{% endfor %}
+</section>
+{% endif %}
+
+{% if b and b.sectors %}
+<section>
+  <h2>업종·테마 흐름</h2>
+  <div class="card">{% for s in b.sectors %}<div class="sector">
+    <span class="arrow {{ {'up': 'up', 'down': 'down'}.get(s.direction, 'flat') }}">{{ {'up': '▲', 'down': '▼'}.get(s.direction, '◆') }}</span>
+    <div><b>{{ s.name }}</b>{{ s.body }}{% if s.names %}<div class="names">{{ s.names | join(" · ") }}</div>{% endif %}</div>
+  </div>{% endfor %}</div>
+</section>
+{% endif %}
+
+<section>
+  <h2>다가오는 일정</h2>
+  <div class="card">
+  {% for e in events %}<div class="event">
+    <div class="when n {{ 'imp3' if e.importance == 3 }}">{{ e.start[5:] | replace("-", "/") }}{% if e.end != e.start %}~{{ e.end[8:] }}{% endif %}</div>
+    <div><b>{{ e.title }}</b>{% if e.description %}<div class="sub">{{ e.description }}</div>{% endif %}
+      {% if e.note %}<div>{{ e.note }}</div>{% endif %}
+      {% if e.result and e.result.summary %}<div class="result">결과: {{ e.result.summary }}</div>{% endif %}
+      {% if e.source | url %}<div class="src"><a href="{{ e.source | url }}" target="_blank" rel="noopener">출처 ↗</a></div>{% endif %}
+    </div>
+  </div>{% else %}<p class="sub">앞으로 2주 안에 등록된 거시 일정이 없습니다.</p>{% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>주요 뉴스 제목</h2>
+  <div class="card"><ul class="news" style="margin:0;padding-left:18px">
+    {% for n in news %}<li><a href="{{ n.url | url }}" target="_blank" rel="noopener">{{ n.title }}</a> <span class="sub">{{ n.source }}</span></li>{% endfor %}
+  </ul></div>
+</section>
+
+<footer>
+  숫자는 네이버 증권, 글은 Claude가 공개 뉴스를 바탕으로 정리했습니다. 사실 정리이며 투자 권유가 아닙니다.<br>
+  생성 {{ d.generated_at[:16] | replace("T", " ") }} KST · <a href="archive.html">지난 브리핑</a>
+</footer>
+</div>
+</body>
+</html>

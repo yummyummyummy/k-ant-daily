@@ -1,0 +1,75 @@
+# 거시 일정 — 시장 전체에 영향을 주는 확정 일정만 (FOMC·CPI·금통위·만기·휴장 등).
+# 매일 브리핑 실행 때 Claude 가 확정된 새 일정을 추가하고, 지난 일정의 result 를 채운다.
+# 추측 금지: 확정 일자 + 출처 URL 이 있는 것만.
+events:
+- date: '2026-12-25'
+  category: holiday
+  title: 크리스마스 휴장 (금)
+  description: 12/25~12/27 3일 연휴. 12/28(월) 개장.
+  source: https://www.calendarlabs.com/krx-market-holidays-2026/
+  importance: 2
+- date_range:
+  - '2026-12-08'
+  - '2026-12-09'
+  category: macro
+  title: FOMC 정례회의 (성명·점도표)
+  description: 12월은 경제전망(SEP) + 점도표 동반. 한 해 마지막 회의 + 2027년 정책 가이드라인 시그널.
+  source: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  importance: 3
+  result:
+    outcome: negative
+    summary: "기준금리 0.25%p 인상(4.00~4.25%), 만장일치. 점도표 중간값은 2027년 2회 추가 인상. 이후 AI 자금조달 우려와 겹쳐 12/10 나스닥100 -3.25%, 12/11 코스피 -5.36%(매도 사이드카)."
+    filled_at: '2026-12-14'
+- date: '2026-12-10'
+  category: macro
+  title: 미 11월 CPI 발표
+  description: 8:30 ET (한국 21:30). 12/8-9 FOMC 직후.
+  source: https://www.bls.gov/schedule/news_release/cpi.htm
+  importance: 3
+  result:
+    outcome: asexpected
+    summary: "전월 대비 -0.1%(휘발유 하락), 전년 대비 3.7%로 예상치 부합. 근원 CPI 전년 대비 2.9%. 같은 날 미 증시는 엔스케일 데이터센터 공사 중단에 따른 AI 자금조달 우려로 급락(나스닥100 -3.25%)."
+    filled_at: '2026-12-14'
+- date: '2026-12-23'
+  category: macro
+  title: 미 11월 PCE 물가 (개인소비지출)
+  description: Fed 선호 물가지표. 8:30 ET (한국 22:30). 연말 정책 경로 재확인.
+  source: https://www.bea.gov/news/schedule
+  importance: 2
+- date: '2026-12-10'
+  category: macro
+  title: 선물·옵션 동시만기일 (분기)
+  description: KOSPI200 선물·옵션 동시만기 (분기 2번째 목요일). 연말 수급과 겹침.
+  importance: 2
+- date: '2026-12-17'
+  category: earnings
+  title: 마이크론 회계 1분기 실적 발표
+  description: 미 장 마감 후, 컨퍼런스콜 2:30 p.m. MT (한국 12/18 06:30). AI 메모리 수요의 시험대로 꼽힘.
+  source: https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026
+  importance: 3
+- date: '2027-01-08'
+  category: macro
+  title: 미 12월 고용보고서
+  description: 8:30 ET (한국 22:30). 비농업 고용·실업률.
+  source: https://www.bls.gov/schedule/news_release/empsit.htm
+  importance: 3
+- date: '2027-01-13'
+  category: macro
+  title: 미 12월 CPI 발표
+  description: 8:30 ET (한국 22:30). 1월 FOMC 전 마지막 CPI.
+  source: https://www.bls.gov/schedule/news_release/cpi.htm
+  importance: 3
+- date: '2027-01-14'
+  category: macro
+  title: 한은 금통위 통화정책방향 결정회의
+  description: 2027년 첫 기준금리 결정. 미국 금리 인상 이후 한은 대응 확인.
+  source: https://biz.sbs.co.kr/amp/article/20000343023
+  importance: 3
+- date_range:
+  - '2027-01-26'
+  - '2027-01-27'
+  category: macro
+  title: FOMC 정례회의
+  description: 2027년 첫 회의. 12월 점도표가 시사한 추가 인상 여부.
+  source: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  importance: 3

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지난 브리핑 · k-ant-daily</title>
+<style>:root {
+  --bg: #f6f5f1; --panel: #fff; --panel-2: #faf9f6; --ink: #18191b; --ink-2: #3d4046; --muted: #757981;
+  --line: #e6e3db; --up: #d23347; --up-bg: #fdecee; --down: #2a66c9; --down-bg: #eaf1fc; --accent: #18191b;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214; --panel: #1a1c1f; --panel-2: #202327; --ink: #eceae4; --ink-2: #c9c7c0; --muted: #8e9198;
+    --line: #2c2f34; --up: #ff6b7d; --up-bg: #3a1d22; --down: #6ea2ff; --down-bg: #1b2a44; --accent: #eceae4;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.65 "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: inherit; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+.n { font-variant-numeric: tabular-nums; }
+.up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--muted); }
+.muted, .small { color: var(--muted); font-size: 13px; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.brand { font-weight: 800; letter-spacing: -.03em; }
+.top nav a { color: var(--muted); font-size: 13px; text-decoration: none; margin-left: 10px; }
+.top nav a:hover { color: var(--ink); }
+
+h1 { font-size: clamp(24px, 6vw, 32px); line-height: 1.3; letter-spacing: -.04em; margin: 4px 0 6px; }
+.dateline { color: var(--muted); font-size: 14px; }
+.tldr { margin: 16px 0 0; padding: 14px 16px 14px 34px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.tldr li { margin: 4px 0; }
+.warn { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--up-bg); font-size: 14px; }
+
+section { margin-top: 30px; }
+section > h2 {
+  font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin: 0 0 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+section > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.card + .card { margin-top: 10px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.45; letter-spacing: -.02em; }
+.card p { margin: 6px 0; color: var(--ink-2); }
+.lead { color: var(--ink-2); margin: 0 0 4px; }
+
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 620px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.tile .name { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+.tile .v { font-size: 19px; font-weight: 750; letter-spacing: -.03em; line-height: 1.3; }
+.tile .c { font-size: 13px; font-weight: 650; }
+.tile svg { display: block; width: 100%; height: 26px; margin-top: 4px; }
+.tile svg polyline { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.tile.up svg polyline { stroke: var(--up); } .tile.down svg polyline { stroke: var(--down); } .tile.flat svg polyline { stroke: var(--muted); }
+
+.points { list-style: none; margin: 10px 0 0; padding: 0; }
+.points li { padding: 10px 0; border-top: 1px solid var(--line); }
+.points li:first-child { border-top: 0; padding-top: 4px; }
+.points b { display: block; margin-bottom: 2px; }
+.src { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.src a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+.issue .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.tag { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+.issue dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+.issue dt { font-size: 12.5px; font-weight: 700; color: var(--muted); padding-top: 2px; white-space: nowrap; }
+.issue dd { margin: 0; color: var(--ink-2); }
+
+.sector { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.sector:first-child { border-top: 0; padding-top: 0; }
+.sector .arrow { font-weight: 800; width: 18px; flex: none; text-align: center; }
+.sector b { display: block; }
+.sector .names { font-size: 12.5px; color: var(--muted); }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 12px; font-weight: 600; color: var(--muted); }
+td.r, th.r { text-align: right; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.sub { font-size: 12px; color: var(--muted); }
+.two { display: grid; gap: 10px; }
+@media (min-width: 620px) { .two { grid-template-columns: 1fr 1fr; } }
+.two .card + .card { margin-top: 0; }
+.card h4 { margin: 0 0 6px; font-size: 14px; }
+
+.event { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.event:first-child { border-top: 0; padding-top: 0; }
+.event .when { flex: none; width: 76px; font-size: 13px; color: var(--muted); }
+.event .imp3 { color: var(--up); font-weight: 700; }
+.event .result { font-size: 13px; margin-top: 2px; }
+
+.news li { margin: 6px 0; }
+.news a { text-decoration: none; }
+.news a:hover { text-decoration: underline; }
+
+footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+.archive li { padding: 10px 0; border-top: 1px solid var(--line); list-style: none; }
+.archive ul { padding: 0; margin: 0; }
+.archive a { text-decoration: none; display: block; }
+.archive .d { font-size: 13px; color: var(--muted); }</style>
+</head>
+<body>
+<div class="wrap archive">
+<div class="top"><span class="brand">k-ant-daily</span><nav><a href="index.html">최신</a></nav></div>
+<h1>지난 브리핑</h1>
+<ul>
+<li><a href="2026-12-14.html"><span class="d n">12월 14일 (월)</span><br>급락 뒤 반등한 증시, 금리 인상과 AI 자금 우려는 남았다</a></li>
+</ul>
+</div>
+</body>
+</html>
