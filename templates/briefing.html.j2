@@ -94,6 +94,26 @@
 </section>
 {% endif %}
 
+{% if youtube %}
+<section>
+  <h2>유튜버들은 뭐라 했나</h2>
+  <p class="small" style="margin-top:0">영상 자막을 Claude가 요약했습니다. 화자 개인의 의견이고, 자동 자막이라 틀린 부분이 있을 수 있습니다. 시각을 누르면 그 장면부터 재생됩니다.</p>
+  {% for v in youtube %}<div class="card issue yt">
+    <div class="tags"><span class="tag">{{ v.channel }}</span><span class="sub">{{ v.published[5:10] | replace("-", "/") }} {{ v.published[11:16] }}{% if v.duration %} · {{ v.duration // 60 }}분{% endif %}</span></div>
+    <h3><a href="{{ v.url }}" target="_blank" rel="noopener">{{ v.title }}</a></h3>
+    <p class="lead"><b>{{ v.gist }}</b></p>
+    <p>{{ v.view }}</p>
+    <dl>
+      {% if v.levels %}<dt>레벨</dt><dd>{% for l in v.levels %}<div>{{ l.index }} <b>{{ l.kind }} {{ l.value }}</b>{% if l.horizon %} <span class="sub">{{ l.horizon }}</span>{% endif %}{% if l.t is not none %} <a class="ts" href="{{ v.url }}&t={{ l.t }}s" target="_blank" rel="noopener">{{ l.t | ts }}</a>{% endif %}</div>{% endfor %}</dd>{% endif %}
+      {% if v.sectors %}<dt>업종</dt><dd>{% for s in v.sectors %}<div><span class="arrow {{ {'주목': 'up', '경계': 'down'}.get(s.stance, 'flat') }}">{{ {'주목': '▲', '경계': '▼'}.get(s.stance, '◆') }}</span> <b>{{ s.name }}</b> {{ s.why }}{% if s.t is not none %} <a class="ts" href="{{ v.url }}&t={{ s.t }}s" target="_blank" rel="noopener">{{ s.t | ts }}</a>{% endif %}</div>{% endfor %}</dd>{% endif %}
+      {% if v.stocks %}<dt>종목</dt><dd>{% for s in v.stocks %}<div><b>{{ s.name }}</b> {{ s.note }}{% if s.t is not none %} <a class="ts" href="{{ v.url }}&t={{ s.t }}s" target="_blank" rel="noopener">{{ s.t | ts }}</a>{% endif %}</div>{% endfor %}</dd>{% endif %}
+      {% if v.stance %}<dt>매매 태도</dt><dd>{{ v.stance }}</dd>{% endif %}
+    </dl>
+    {% if v.caveats %}<div class="src">자막 주의: {{ v.caveats }}</div>{% endif %}
+  </div>{% endfor %}
+</section>
+{% endif %}
+
 {% if b and b.sectors %}
 <section>
   <h2>업종·테마 흐름</h2>
@@ -126,7 +146,7 @@
 </section>
 
 <footer>
-  숫자는 네이버 증권, 글은 Claude가 공개 뉴스를 바탕으로 정리했습니다. 사실 정리이며 투자 권유가 아닙니다.<br>
+  숫자는 네이버 증권, 글은 Claude가 공개 뉴스를 바탕으로 정리했습니다. 유튜버 요약은 각 영상의 자막을 정리한 것입니다. 사실 정리이며 투자 권유가 아닙니다.<br>
   생성 {{ d.generated_at[:16] | replace("T", " ") }} KST · <a href="archive.html">지난 브리핑</a>
 </footer>
 </div>

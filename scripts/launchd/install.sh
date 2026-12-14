@@ -1,9 +1,10 @@
 #!/bin/bash
-# 장전 브리핑 LaunchAgent 등록(다시 실행하면 새 설정으로 교체). 예전 k-ant-daily 작업들은 내린다.
+# LaunchAgent 등록(다시 실행하면 새 설정으로 교체). 예전 k-ant-daily 작업들은 내린다.
+#   briefing  평일 07:30 장전 브리핑
+#   youtube   평일 09:30 아침 방송 유튜버 요약을 더해 다시 만들기
 set -eu
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 AGENTS="$HOME/Library/LaunchAgents"
-LABEL="com.yummyummyummy.k-ant-daily.briefing"
 mkdir -p "$AGENTS"
 
 for old in "$AGENTS"/com.yummyummyummy.k-ant-daily.*.plist; do
@@ -12,7 +13,10 @@ for old in "$AGENTS"/com.yummyummyummy.k-ant-daily.*.plist; do
     rm -f "$old"
 done
 
-sed "s#__REPO__#$REPO#g" "$REPO/scripts/launchd/$LABEL.plist" > "$AGENTS/$LABEL.plist"
-launchctl bootstrap "gui/$(id -u)" "$AGENTS/$LABEL.plist"
-echo "등록: $LABEL (평일 07:30)"
-launchctl print "gui/$(id -u)/$LABEL" | grep -E "state|path" | head -3
+for job in briefing youtube; do
+    LABEL="com.yummyummyummy.k-ant-daily.$job"
+    sed "s#__REPO__#$REPO#g" "$REPO/scripts/launchd/$LABEL.plist" > "$AGENTS/$LABEL.plist"
+    launchctl bootstrap "gui/$(id -u)" "$AGENTS/$LABEL.plist"
+    echo "등록: $LABEL"
+    launchctl print "gui/$(id -u)/$LABEL" | grep -E "state|path" | head -3
+done

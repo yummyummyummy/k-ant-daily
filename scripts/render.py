@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""".tmp/input.json(숫자) + .tmp/briefing.json(글) → docs/
+""".tmp/input.json(숫자) + .tmp/briefing.json(글) + data/youtube/(유튜버 요약) → docs/
 
 - docs/YYYY-MM-DD.html  그날 브리핑
 - docs/index.html       최신 브리핑(같은 내용)
@@ -20,6 +20,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 TMP = ROOT / ".tmp"
+YOUTUBE = ROOT / "data" / "youtube"
 REQUIRED = ("headline", "tldr", "us", "kr", "issues", "sectors")
 WEEK = "월화수목금토일"
 
@@ -77,9 +78,18 @@ def direction(v) -> str:
     return "up" if v > 0 else "down"
 
 
+def timestamp(t) -> str:
+    return f"{t // 60}:{t % 60:02d}" if isinstance(t, int) else ""
+
+
+def load_youtube(today: str) -> list[dict]:
+    path = YOUTUBE / f"{today}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
 def env() -> Environment:
     e = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html", "j2"]))
-    e.filters.update(num=fmt_num, signed=signed, dir=direction, url=safe_url, label=label)
+    e.filters.update(num=fmt_num, signed=signed, dir=direction, url=safe_url, label=label, ts=timestamp)
     e.globals["sparkline"] = sparkline
     return e
 
@@ -102,6 +112,8 @@ def main() -> int:
         for e in data["events"]
     ]
 
+    youtube = load_youtube(today)
+
     reports_path = DOCS / "reports.json"
     reports = json.loads(reports_path.read_text(encoding="utf-8")) if reports_path.exists() else []
     reports = [r for r in reports if r["date"] != today]
@@ -112,6 +124,7 @@ def main() -> int:
         d=data, b=briefing, problem=problem, today=today,
         kr_gainers=kr_gainers, us_gainers=us_gainers, kr_value=kr_value, us_value=us_value,
         events=events, news=data["kr"]["news"][:10], reports=reports,
+        youtube=youtube,
     )
     e = env()
     page = e.get_template("briefing.html.j2").render(**ctx)
@@ -121,7 +134,7 @@ def main() -> int:
         (DOCS / "index.html").write_text(page, encoding="utf-8")
     (DOCS / "archive.html").write_text(e.get_template("archive.html.j2").render(reports=reports), encoding="utf-8")
     reports_path.write_text(json.dumps(reports, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"docs/{today}.html ({'글 포함' if briefing else '숫자만'}) · 목록 {len(reports)}건")
+    print(f"docs/{today}.html ({'글 포함' if briefing else '숫자만'}) · 유튜버 {len(youtube)}편 · 목록 {len(reports)}건")
     return 0 if briefing else 2
 
 

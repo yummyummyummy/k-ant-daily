@@ -1,0 +1,14 @@
+# 유튜버 요약 대상 채널. scripts/youtube.py 가 RSS 로 새 영상을 찾고 자막을 받아 Claude 에게 요약시킨다.
+# - id: 채널 ID (youtube.com/channel/<id>)
+# - skip_title: 제목에 이 정규식이 맞으면 시황과 무관한 영상으로 보고 건너뛴다
+# 시황과 무관한 영상(브이로그·예능 등)은 Claude 가 자막을 읽고 한 번 더 걸러 낸다.
+
+- name: 알상무
+  id: UCiDmfbYvuMEVbRxPmFP4sng
+  skip_title: "막수다방"
+
+- name: 머니코믹스
+  id: UCJo6G1u0e_-wS-JQn3T-zEw
+
+- name: 슈카월드
+  id: UCsJ6RuBiTVWRX156FVbeaGg

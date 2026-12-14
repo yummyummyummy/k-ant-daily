@@ -12,15 +12,17 @@ https://yummyummyummy.github.io/k-ant-daily/
 3. 간밤 미국: 요약 + 거래대금·상승률 상위
 4. 국내 직전 장: 요약, 투자자별 순매수, 거래대금·상승률 상위
 5. 오늘 눈여겨볼 이슈 4~7개: 무슨 일 / 왜 중요 / 볼 것 + 출처
-6. 업종·테마 흐름
-7. 다가오는 일정: `events.yml` 의 거시 일정
-8. 주요 뉴스 제목
+6. 유튜버들은 뭐라 했나: `channels.yml` 채널의 시황 영상 요약(요지, 시각, 언급한 레벨·업종·종목, 매매 태도)
+7. 업종·테마 흐름
+8. 다가오는 일정: `events.yml` 의 거시 일정
+9. 주요 뉴스 제목
 
 ## 만드는 방식
 
 ```
 scripts/fetch.py        네이버 증권 공개 JSON + events.yml → .tmp/input.json   (숫자)
 claude -p               .claude/commands/briefing.md 지시대로 → .tmp/briefing.json (글, 웹 검색 포함)
+scripts/youtube.py      channels.yml 새 영상 → 자막(yt-dlp) → 영상마다 claude -p → data/youtube/YYYY-MM-DD.json
 scripts/render.py       → docs/YYYY-MM-DD.html, index.html, archive.html
 git commit + push       → GitHub Pages
 ```
@@ -30,11 +32,23 @@ git commit + push       → GitHub Pages
 - **Claude 실행:** 이 맥에 로그인된 Claude Code(구독)를 비대화형(`claude -p`)으로 쓴다. API 키는 쓰지 않는다.
 - **Claude 권한:** 읽기, 웹 검색, `.tmp/briefing.json`·`events.yml` 쓰기뿐이다. 커밋·푸시는 실행 스크립트가 한다.
 
+## 유튜버 요약 (`channels.yml`)
+
+- **영상 찾기:** 채널 RSS 에서 최근 4일 안에 올라온, 아직 처리하지 않은 영상을 고른다. 처리한 영상은 `data/youtube/seen.json` 에 남는다.
+  - 제목이 `skip_title` 에 맞는 영상, 3분 미만 영상은 뺀다.
+  - 라이브 중이거나 자막이 아직 없는 영상은 다음 실행 때 다시 본다.
+- **요약:** 영상마다 `claude -p` 를 도구 없이 한 번 부른다(`.claude/commands/youtube.md`).
+  - 시황과 무관한 영상은 이 단계에서 Claude 가 걸러 낸다.
+  - 한 번에 최신 영상부터 8개까지 처리한다.
+- **두 번 돈다:** 07:30 에는 전날 저녁 영상까지 들어간다. 09:30 에 아침 방송(알상무 당일전략 등)을 더해 오늘 페이지를 다시 만든다.
+- **채널 추가:** `channels.yml` 에 이름과 채널 ID 를 적는다.
+
 ## 실행
 
 ```bash
-scripts/launchd/install.sh                 # 평일 07:30 자동 실행 등록 (최초 1회)
+scripts/launchd/install.sh                 # 평일 07:30 브리핑 · 09:30 유튜버 요약 자동 실행 등록 (최초 1회)
 scripts/launchd/run-briefing.sh            # 지금 한 번 실행 (커밋·푸시까지)
+scripts/launchd/run-briefing.sh youtube    # 유튜버 요약만 더해 오늘 페이지 다시 만들기
 NO_PUSH=1 scripts/launchd/run-briefing.sh  # 시험 실행 (푸시 안 함)
 ```
 
