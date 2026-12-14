@@ -18,7 +18,7 @@ cd "$REPO" || exit 1
 
 git pull --ff-only -q origin main || echo "! git pull 실패 — 로컬 상태로 진행"
 [ -x .venv/bin/python ] || python3 -m venv .venv
-.venv/bin/pip install -q -r requirements.txt
+.venv/bin/python -m pip install -q -r requirements.txt
 
 .venv/bin/python scripts/fetch.py || { echo "FATAL: 수집 실패"; exit 1; }
 
