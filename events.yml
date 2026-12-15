@@ -57,6 +57,10 @@ events:
   description: 8:30 ET (한국 22:30). 12월 FOMC 금리 인상 이후 첫 생산자물가.
   source: https://www.bls.gov/schedule/news_release/ppi.htm
   importance: 2
+  result:
+    outcome: negative
+    summary: "전월 대비 -0.1%(에너지 하락)로 예상 부합, 근원은 +0.4%로 예상치(0.2%) 상회. 윌리엄스 뉴욕 연은 총재의 추가 긴축 발언과 겹쳐 다우 -1.62%, S&P 500 -1.30%, 나스닥 -0.87%."
+    filled_at: '2026-12-16'
 - date: '2027-01-01'
   category: holiday
   title: 신정 휴장 (금)
@@ -108,4 +112,16 @@ events:
   title: 연말 휴장 (목)
   description: KRX 연말 휴장일. 2026년 마지막 거래일은 12/30(수). 이어 1/1 신정 휴장.
   source: https://www.calendarlabs.com/krx-market-holidays-2026/
+  importance: 2
+- date: '2026-12-16'
+  category: macro
+  title: 미 11월 소매판매 발표
+  description: 8:30 ET (한국 22:30). 추가 금리 인상 우려 속 연말 소비 흐름 확인.
+  source: https://www.census.gov/retail/release_schedule.html
+  importance: 2
+- date: '2026-12-30'
+  category: macro
+  title: FOMC 의사록 공개 (12월 회의)
+  description: 12/8~9 회의 의사록. 12/30 14:00 ET (한국 12/31 04:00, 국내 휴장일).
+  source: https://www.federalreserve.gov/newsevents/2026-december.htm
   importance: 2
