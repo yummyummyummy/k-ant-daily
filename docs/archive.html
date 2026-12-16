@@ -106,6 +106,26 @@ tr:last-child td { border-bottom: 0; }
 .news a { text-decoration: none; }
 .news a:hover { text-decoration: underline; }
 
+/* 탭: 스크립트가 켜졌을 때만. 칸 제목은 탭 이름과 겹치니 숨긴다(요약 탭 안의 '시장 숫자'만 남김). */
+[hidden] { display: none !important; }
+.tabs {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin: 14px -16px 0; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: none; font: inherit; font-size: 14px; font-weight: 650; padding: 6px 14px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
+}
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tabs .count { margin-left: 5px; font-size: 12px; opacity: .7; }
+.js-tabs .panel { margin-top: 16px; }
+.js-tabs .panel > h2:not(.keep) { display: none; }
+.js-tabs .panel > h2.keep { margin-top: 22px; }
+.panel .next {
+  display: block; margin: 18px 0 0 auto; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
+  padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
+}
 footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
 .archive li { padding: 10px 0; border-top: 1px solid var(--line); list-style: none; }
 .archive ul { padding: 0; margin: 0; }

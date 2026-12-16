@@ -5,7 +5,7 @@
   <key>Label</key><string>com.yummyummyummy.k-ant-daily.youtube</string>
   <key>ProgramArguments</key>
   <array><string>__REPO__/scripts/launchd/run-briefing.sh</string><string>youtube</string></array>
-  <!-- 평일(월~금) 09:30 — 아침 방송 유튜버 요약을 더한다 — 맥의 시간대가 한국 시간이라고 가정한다 -->
+  <!-- 평일(월~금) 09:30·10:30 — 아침 방송 유튜버 요약을 더한다(생방송 처리가 늦는 날을 위해 10:30 한 번 더) — 맥의 시간대가 한국 시간이라고 가정한다 -->
   <key>StartCalendarInterval</key>
   <array>
     <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
@@ -13,6 +13,11 @@
     <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
     <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
     <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>9</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>10</integer><key>Minute</key><integer>30</integer></dict>
   </array>
   <key>StandardOutPath</key><string>/tmp/k-ant-daily-youtube.out</string>
   <key>StandardErrorPath</key><string>/tmp/k-ant-daily-youtube.err</string>

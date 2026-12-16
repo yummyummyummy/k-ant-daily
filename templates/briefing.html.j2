@@ -27,14 +27,18 @@
 
 <div class="dateline">{{ today | label }} 장전 브리핑</div>
 <h1>{{ b.headline if b else "오늘의 숫자" }}</h1>
+{# 칸마다 .panel 이고 data-tab 이 탭 이름이다. 아래 스크립트가 탭 버튼을 만든다(스크립트가 없으면 전부 이어서 보인다).
+   주소는 #youtube 처럼 p- 를 뗀 이름을 쓴다 — 요소 id 와 다르게 해서 열 때 그 자리로 건너뛰지 않게 한다. #}
+<div class="tabs-anchor"></div>
+<nav class="tabs" role="tablist" aria-label="브리핑 칸" hidden></nav>
+
+<section class="panel" id="p-summary" data-tab="요약">
 {% if b %}
 <ul class="tldr">{% for t in b.tldr %}<li>{{ t }}</li>{% endfor %}</ul>
 {% else %}
 <div class="warn">오늘은 요약 글을 만들지 못해 숫자와 뉴스 제목만 싣습니다. ({{ problem }})</div>
 {% endif %}
-
-<section>
-  <h2>시장 숫자</h2>
+  <h2 class="keep">시장 숫자</h2>
   <div class="tiles">
     {% for i in d.us.indices %}{{ tile(i) }}{% endfor %}
     {% for i in d.kr.indices %}{{ tile(i) }}{% endfor %}
@@ -43,7 +47,7 @@
   <p class="small">미국은 {{ d.us.indices[0].date if d.us.indices else "-" }}, 국내는 {{ d.kr.indices[0].date if d.kr.indices else "-" }} 종가. 출처 네이버 증권.</p>
 </section>
 
-<section>
+<section class="panel" id="p-us" data-tab="미국">
   <h2>간밤 미국</h2>
   {% if b %}<div class="card"><p class="lead">{{ b.us.summary }}</p>
     {% if b.us.points %}<ul class="points">{% for p in b.us.points %}<li><b>{{ p.title }}</b>{{ p.body }}{{ sources(p.sources) }}</li>{% endfor %}</ul>{% endif %}
@@ -58,7 +62,7 @@
   </div>
 </section>
 
-<section>
+<section class="panel" id="p-kr" data-tab="국내">
   <h2>국내 직전 장</h2>
   {% if b %}<div class="card"><p class="lead">{{ b.kr.summary }}</p>
     {% if b.kr.points %}<ul class="points">{% for p in b.kr.points %}<li><b>{{ p.title }}</b>{{ p.body }}{{ sources(p.sources) }}</li>{% endfor %}</ul>{% endif %}
@@ -83,7 +87,7 @@
 </section>
 
 {% if b and b.issues %}
-<section>
+<section class="panel" id="p-issues" data-tab="이슈" data-count="{{ b.issues | length }}">
   <h2>오늘 눈여겨볼 이슈</h2>
   {% for i in b.issues %}<div class="card issue">
     {% if i.tags %}<div class="tags">{% for t in i.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
@@ -95,7 +99,7 @@
 {% endif %}
 
 {% if youtube %}
-<section>
+<section class="panel" id="p-youtube" data-tab="유튜버" data-count="{{ youtube | length }}">
   <h2>유튜버들은 뭐라 했나</h2>
   <p class="small" style="margin-top:0">영상 자막을 Claude가 요약했습니다. 화자 개인의 의견이고, 자동 자막이라 틀린 부분이 있을 수 있습니다. 시각을 누르면 그 장면부터 재생됩니다.</p>
   {% for v in youtube %}<div class="card issue yt">
@@ -115,7 +119,7 @@
 {% endif %}
 
 {% if b and b.sectors %}
-<section>
+<section class="panel" id="p-sectors" data-tab="업종">
   <h2>업종·테마 흐름</h2>
   <div class="card">{% for s in b.sectors %}<div class="sector">
     <span class="arrow {{ {'up': 'up', 'down': 'down'}.get(s.direction, 'flat') }}">{{ {'up': '▲', 'down': '▼'}.get(s.direction, '◆') }}</span>
@@ -124,7 +128,7 @@
 </section>
 {% endif %}
 
-<section>
+<section class="panel" id="p-calendar" data-tab="일정">
   <h2>다가오는 일정</h2>
   <div class="card">
   {% for e in events %}<div class="event">
@@ -138,7 +142,7 @@
   </div>
 </section>
 
-<section>
+<section class="panel" id="p-news" data-tab="뉴스">
   <h2>주요 뉴스 제목</h2>
   <div class="card"><ul class="news" style="margin:0;padding-left:18px">
     {% for n in news %}<li><a href="{{ n.url | url }}" target="_blank" rel="noopener">{{ n.title }}</a> <span class="sub">{{ n.source }}</span></li>{% endfor %}
@@ -150,5 +154,45 @@
   생성 {{ d.generated_at[:16] | replace("T", " ") }} KST · <a href="archive.html">지난 브리핑</a>
 </footer>
 </div>
+<script>
+(function () {
+  var panels = [].slice.call(document.querySelectorAll(".panel"));
+  var bar = document.querySelector(".tabs"), anchor = document.querySelector(".tabs-anchor");
+  if (!bar || panels.length < 2) return;
+  document.documentElement.classList.add("js-tabs");
+  var btns = panels.map(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.textContent = p.dataset.tab;
+    if (p.dataset.count) { var c = document.createElement("span"); c.className = "count"; c.textContent = p.dataset.count; b.appendChild(c); }
+    b.addEventListener("click", function () { show(i, true); });
+    bar.appendChild(b);
+    p.setAttribute("role", "tabpanel");
+    if (i < panels.length - 1) {
+      var n = document.createElement("button");
+      n.type = "button"; n.className = "next"; n.textContent = panels[i + 1].dataset.tab + " 보기 →";
+      n.addEventListener("click", function () { show(i + 1, true); });
+      p.appendChild(n);
+    }
+    return b;
+  });
+  function show(i, byUser) {
+    panels.forEach(function (p, j) { p.hidden = j !== i; });
+    btns.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    bar.scrollLeft = btns[i].offsetLeft - (bar.clientWidth - btns[i].offsetWidth) / 2;
+    if (byUser) {
+      history.replaceState(null, "", "#" + panels[i].id.slice(2));
+      var top = anchor.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > top) window.scrollTo(0, top);
+    }
+  }
+  function fromHash() {
+    var i = panels.findIndex(function (p) { return "#" + p.id.slice(2) === location.hash; });
+    show(i < 0 ? 0 : i, false);
+  }
+  window.addEventListener("hashchange", fromHash);
+  bar.hidden = false;
+  fromHash();
+})();
+</script>
 </body>
 </html>

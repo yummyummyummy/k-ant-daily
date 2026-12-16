@@ -109,6 +109,26 @@ tr:last-child td { border-bottom: 0; }
 .news a { text-decoration: none; }
 .news a:hover { text-decoration: underline; }
 
+/* 탭: 스크립트가 켜졌을 때만. 칸 제목은 탭 이름과 겹치니 숨긴다(요약 탭 안의 '시장 숫자'만 남김). */
+[hidden] { display: none !important; }
+.tabs {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin: 14px -16px 0; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: none; font: inherit; font-size: 14px; font-weight: 650; padding: 6px 14px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
+}
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.tabs .count { margin-left: 5px; font-size: 12px; opacity: .7; }
+.js-tabs .panel { margin-top: 16px; }
+.js-tabs .panel > h2:not(.keep) { display: none; }
+.js-tabs .panel > h2.keep { margin-top: 22px; }
+.panel .next {
+  display: block; margin: 18px 0 0 auto; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
+  padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
+}
 footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
 .archive li { padding: 10px 0; border-top: 1px solid var(--line); list-style: none; }
 .archive ul { padding: 0; margin: 0; }
@@ -122,11 +142,14 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
 <div class="dateline">12월 16일 (수) 장전 브리핑</div>
 <h1>다우 올해 상승분 반납, 코스피는 5,000선 턱걸이</h1>
 
+<div class="tabs-anchor"></div>
+<nav class="tabs" role="tablist" aria-label="브리핑 칸" hidden></nav>
+
+<section class="panel" id="p-summary" data-tab="요약">
+
 <ul class="tldr"><li>간밤 뉴욕 3대 지수가 이틀째 함께 내렸다. 11월 근원 생산자물가가 전월 대비 0.4% 올라 예상치(0.2%)를 웃돌았고, 윌리엄스 뉴욕 연은 총재가 내년 추가 긴축을 언급했다. 다우와 나스닥은 연초 대비 마이너스로 돌아섰다.</li><li>AI 관련주는 엇갈렸다. 오라클은 실적 발표 뒤 9.86% 올랐지만, 엔비디아는 대중 수출 논란 속에 3.56% 내려 2025년 5월 이후 가장 낮은 종가를 기록했다.</li><li>코스피는 외국인이 2조8,000억원 넘게 순매도하며 2.36% 내렸고 장중 4,900선 아래를 찍었다. SK하이닉스 자사주 매입이 거의 끝난 가운데 금융주까지 급락했다.</li></ul>
 
-
-<section>
-  <h2>시장 숫자</h2>
+  <h2 class="keep">시장 숫자</h2>
   <div class="tiles">
     <div class="tile down">
   <div class="name"><span>S&amp;P 500</span><span>12/15</span></div>
@@ -180,7 +203,7 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
   <p class="small">미국은 2026-12-15, 국내는 2026-12-15 종가. 출처 네이버 증권.</p>
 </section>
 
-<section>
+<section class="panel" id="p-us" data-tab="미국">
   <h2>간밤 미국</h2>
   <div class="card"><p class="lead">뉴욕 증시는 오라클 실적에 힘입은 장 초반 반등을 지키지 못하고 하락 마감했다. 다우가 1.62% 내려 5거래일 연속 하락했고, S&amp;P 500은 6,900선 아래로 내려왔다. 근원 생산자물가와 연준 인사 발언이 추가 금리 인상 우려를 키웠다. 유가 하락에 에너지주가 가장 부진했고 금융주도 약세를 이어갔다. 필라델피아 반도체지수는 0.52% 내려 전날(-3.07%)보다 낙폭이 작았다.</p>
     <ul class="points"><li><b>근원 생산자물가 예상 상회, 뉴욕 연은 총재는 추가 긴축 언급</b>11월 생산자물가는 에너지 가격 하락으로 전월 대비 0.1% 내렸지만, 식품과 에너지를 뺀 근원 지수는 0.4% 올라 예상치의 두 배였다. 윌리엄스 총재는 연설에서 물가가 지나치게 높은 상태를 이어가고 있다며 내년에 어느 정도의 추가 긴축이 적절할 것이라고 밝혔다. 금리선물에 반영된 1월 인상 확률은 약 80%로, 일주일 전 약 67%에서 올랐다.<div class="src"><a href="https://www.newyorkfed.org/newsevents/speeches/2026/wil261215" target="_blank" rel="noopener">뉴욕 연은 연설문 ↗</a> · <a href="https://n.news.naver.com/mnews/article/018/0006426013" target="_blank" rel="noopener">이데일리 ↗</a> · <a href="https://n.news.naver.com/mnews/article/277/0005856927" target="_blank" rel="noopener">아시아경제 ↗</a></div></li><li><b>엔비디아 120달러 아래로, 10월 고점 대비 시가총액 절반</b>엔비디아는 119.22달러로 마감해 2025년 5월 이후 종가 기준 최저치를 기록했다. 미 의회가 중국으로의 칩 유출 의혹을 두고 압박을 높이는 가운데, 회사가 저사양 AI 칩의 중국 공급도 멈췄다는 보도가 나왔다. S&amp;P 500 정보기술 업종은 최근 고점 대비 20% 넘게 내려 약세장에 들어섰다.<div class="src"><a href="https://finance.yahoo.com/markets/live/stock-market-today-dow-slips-sp-500-and-nasdaq-pare-gains-as-oracle-stock-rises-bitcoin-drops-154553516.html" target="_blank" rel="noopener">Yahoo Finance ↗</a> · <a href="https://n.news.naver.com/mnews/article/215/0001276355" target="_blank" rel="noopener">한국경제TV ↗</a> · <a href="https://n.news.naver.com/mnews/article/018/0006426013" target="_blank" rel="noopener">이데일리 ↗</a></div></li><li><b>오라클·클라우드플레어는 10% 안팎 상승</b>오라클은 클라우드 매출이 80% 늘었고, 2030 회계연도까지 필요한 투자 자금을 확보했다고 밝혔다. 다만 분기 잉여현금흐름은 244억달러 적자였다. 클라우드플레어(+10.27%)는 회사 사상 최대인 86억달러 규모의 AI 인프라 계약을 공개했다. 계약 상대는 이름이 알려지지 않은 AI 기업이다.<div class="src"><a href="https://n.news.naver.com/mnews/article/215/0001276355" target="_blank" rel="noopener">한국경제TV ↗</a> · <a href="https://n.news.naver.com/mnews/article/018/0006426013" target="_blank" rel="noopener">이데일리 ↗</a> · <a href="https://www.gurufocus.com/news/9257454/cloudflare-net-stock-is-up-76-today-record-86b-ai-deal" target="_blank" rel="noopener">GuruFocus ↗</a></div></li></ul>
@@ -195,7 +218,7 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
   </div>
 </section>
 
-<section>
+<section class="panel" id="p-kr" data-tab="국내">
   <h2>국내 직전 장</h2>
   <div class="card"><p class="lead">코스피는 2.36% 내린 5,010선에서 마감했다. 장중 4,899.99까지 밀려 12거래일 만에 5,000선을 내줬다가 장 막판 낙폭을 줄였다. 외국인이 8거래일 연속 순매도했고 개인과 기관이 순매수로 맞섰다. 제약·보험·금융·증권·유통 업종의 낙폭이 컸다. 코스닥은 장중 2%대 하락을 되돌리고 0.86% 올랐지만, 내린 종목이 오른 종목보다 많았다.</p>
     <ul class="points"><li><b>방어주로 꼽히던 금융지주 일제히 급락</b>KB금융·하나금융지주·신한지주·우리금융지주가 6~7%대 내렸다. 이유에 대한 설명은 매체마다 다르다. 장단기 금리차 축소에 따른 마진 우려, 영국 엔스케일의 데이터센터 공사 중단이 부른 신용 위험 우려, 전날 미국 은행주 하락, 고위험 주택담보대출 자본규제 강화가 함께 거론됐다. 국고채 2년물 금리(연 3.651%)는 10년물(연 3.588%)을 웃돌았다.<div class="src"><a href="https://www.hankyung.com/article/2026121519271" target="_blank" rel="noopener">한국경제 ↗</a> · <a href="https://www.fnnews.com/news/202612151811243632" target="_blank" rel="noopener">파이낸셜뉴스 ↗</a> · <a href="https://n.news.naver.com/mnews/article/009/0005778392" target="_blank" rel="noopener">매일경제 ↗</a></div></li><li><b>백화점·유통주 약세, 롯데쇼핑 10.32% 하락</b>하나증권이 롯데쇼핑의 4분기 영업이익 추정치를 2,562억원에서 1,320억원으로 낮췄다. 증시 부진, 예년보다 따뜻한 날씨, 종합부동산세 납부가 연말 소비를 누르는 요인으로 꼽혔다. 신세계(-4.87%)와 이마트(-5.37%)도 내렸다.<div class="src"><a href="https://n.news.naver.com/mnews/article/015/0005366192" target="_blank" rel="noopener">한국경제 ↗</a> · <a href="https://n.news.naver.com/mnews/article/009/0005778392" target="_blank" rel="noopener">매일경제 ↗</a></div></li><li><b>코스닥은 로봇·결제주가 반등을 이끌었다</b>레인보우로보틱스(+8.16%), 에스피지(+7.66%), 에이엘로봇(+15.69%) 등 로봇주가 올랐다. 로봇주가 함께 오른 구체적인 이유는 확인되지 않았다. 결제·핀테크에서는 쿠콘이 AI·글로벌 결제·스테이블코인을 3대 성장동력으로 제시한 뒤 상한가로 마감했고, 모회사 웹케시도 상한가를 기록했다.<div class="src"><a href="https://www.seoul.co.kr/news/economy/securities/2026/12/15/20261215500166" target="_blank" rel="noopener">서울신문 ↗</a> · <a href="https://www.etoday.co.kr/news/view/2661268" target="_blank" rel="noopener">이투데이 ↗</a></div></li></ul>
@@ -222,7 +245,7 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
 </section>
 
 
-<section>
+<section class="panel" id="p-issues" data-tab="이슈" data-count="7">
   <h2>오늘 눈여겨볼 이슈</h2>
   <div class="card issue">
     <div class="tags"><span class="tag">수급</span><span class="tag">반도체</span><span class="tag">자사주</span></div>
@@ -264,7 +287,7 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
 
 
 
-<section>
+<section class="panel" id="p-youtube" data-tab="유튜버" data-count="5">
   <h2>유튜버들은 뭐라 했나</h2>
   <p class="small" style="margin-top:0">영상 자막을 Claude가 요약했습니다. 화자 개인의 의견이고, 자동 자막이라 틀린 부분이 있을 수 있습니다. 시각을 누르면 그 장면부터 재생됩니다.</p>
   <div class="card issue yt">
@@ -332,7 +355,7 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
 
 
 
-<section>
+<section class="panel" id="p-sectors" data-tab="업종">
   <h2>업종·테마 흐름</h2>
   <div class="card"><div class="sector">
     <span class="arrow down">▼</span>
@@ -353,7 +376,7 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
 </section>
 
 
-<section>
+<section class="panel" id="p-calendar" data-tab="일정">
   <h2>다가오는 일정</h2>
   <div class="card">
   <div class="event">
@@ -395,7 +418,7 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
   </div>
 </section>
 
-<section>
+<section class="panel" id="p-news" data-tab="뉴스">
   <h2>주요 뉴스 제목</h2>
   <div class="card"><ul class="news" style="margin:0;padding-left:18px">
     <li><a href="https://n.news.naver.com/mnews/article/015/0005366202" target="_blank" rel="noopener">다우지수, 올해 상승분 다 내놨다…엔비디아 연중 최저 [뉴욕증시 브리핑]</a> <span class="sub">한국경제</span></li><li><a href="https://n.news.naver.com/mnews/article/119/0003166854" target="_blank" rel="noopener">공정위 심사에 묶인 1년…두나무 몸값 하락에 매수청구 부담 눈덩이</a> <span class="sub">데일리안</span></li><li><a href="https://n.news.naver.com/mnews/article/119/0003166853" target="_blank" rel="noopener">이 대통령, K-디스카운트 극복 외치지만…시장 신뢰 회복은 ‘공염불’</a> <span class="sub">데일리안</span></li><li><a href="https://n.news.naver.com/mnews/article/003/0014385827" target="_blank" rel="noopener">삼성전자·SK하이닉스 6兆 던진 外人…자사주 매입 종료 후 수급 향방은</a> <span class="sub">뉴시스</span></li><li><a href="https://n.news.naver.com/mnews/article/215/0001276363" target="_blank" rel="noopener">G20 정상회의 마지막 날...AI 규제 필요성 연일 언급-[굿모닝 글로벌 이슈]</a> <span class="sub">한국경제TV</span></li><li><a href="https://n.news.naver.com/mnews/article/018/0006426013" target="_blank" rel="noopener">다우 5일째 하락…&#39;금리 공포&#39;에 올해 상승분 다 토해냈다[월스트리트in]</a> <span class="sub">이데일리</span></li><li><a href="https://n.news.naver.com/mnews/article/215/0001276360" target="_blank" rel="noopener">S&amp;P 500 7,000선 붕괴에도 월가는 2027년 두 자릿수 반등 전망 [ 글로벌 IB리포트 ]</a> <span class="sub">한국경제TV</span></li><li><a href="https://n.news.naver.com/mnews/article/421/0009347243" target="_blank" rel="noopener">널뛰는 코스피, 전세계 증시 변동성 &#39;최고&#39;…연말까지 살얼음판</a> <span class="sub">뉴스1</span></li><li><a href="https://n.news.naver.com/mnews/article/215/0001276359" target="_blank" rel="noopener">강달러 파도에 휩쓸린 비트코인과 엔화…바닥은 어디? [글로벌 머니플로우]</a> <span class="sub">한국경제TV</span></li><li><a href="https://n.news.naver.com/mnews/article/277/0005856927" target="_blank" rel="noopener">美 근원 PPI 예상치 상회…추가 긴축 우려에 일제히 ↓[뉴욕증시]</a> <span class="sub">아시아경제</span></li>
@@ -407,5 +430,45 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
   생성 2026-12-16 07:30 KST · <a href="archive.html">지난 브리핑</a>
 </footer>
 </div>
+<script>
+(function () {
+  var panels = [].slice.call(document.querySelectorAll(".panel"));
+  var bar = document.querySelector(".tabs"), anchor = document.querySelector(".tabs-anchor");
+  if (!bar || panels.length < 2) return;
+  document.documentElement.classList.add("js-tabs");
+  var btns = panels.map(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.textContent = p.dataset.tab;
+    if (p.dataset.count) { var c = document.createElement("span"); c.className = "count"; c.textContent = p.dataset.count; b.appendChild(c); }
+    b.addEventListener("click", function () { show(i, true); });
+    bar.appendChild(b);
+    p.setAttribute("role", "tabpanel");
+    if (i < panels.length - 1) {
+      var n = document.createElement("button");
+      n.type = "button"; n.className = "next"; n.textContent = panels[i + 1].dataset.tab + " 보기 →";
+      n.addEventListener("click", function () { show(i + 1, true); });
+      p.appendChild(n);
+    }
+    return b;
+  });
+  function show(i, byUser) {
+    panels.forEach(function (p, j) { p.hidden = j !== i; });
+    btns.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); });
+    bar.scrollLeft = btns[i].offsetLeft - (bar.clientWidth - btns[i].offsetWidth) / 2;
+    if (byUser) {
+      history.replaceState(null, "", "#" + panels[i].id.slice(2));
+      var top = anchor.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > top) window.scrollTo(0, top);
+    }
+  }
+  function fromHash() {
+    var i = panels.findIndex(function (p) { return "#" + p.id.slice(2) === location.hash; });
+    show(i < 0 ? 0 : i, false);
+  }
+  window.addEventListener("hashchange", fromHash);
+  bar.hidden = false;
+  fromHash();
+})();
+</script>
 </body>
 </html>

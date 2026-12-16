@@ -7,6 +7,8 @@ https://yummyummyummy.github.io/k-ant-daily/
 
 ## 페이지 구성
 
+칸마다 상단 탭으로 나뉜다(주소 끝 `#youtube` 처럼 탭을 바로 열 수 있다).
+
 1. 오늘의 핵심 3줄
 2. 시장 숫자: 미국 4대 지수, 코스피·코스닥, 원·달러, 미 국채 10년, WTI
 3. 간밤 미국: 요약 + 거래대금·상승률 상위
@@ -40,13 +42,13 @@ git commit + push       → GitHub Pages
 - **요약:** 영상마다 `claude -p` 를 도구 없이 한 번 부른다(`.claude/commands/youtube.md`).
   - 시황과 무관한 영상은 이 단계에서 Claude 가 걸러 낸다.
   - 한 번에 최신 영상부터 8개까지 처리한다.
-- **두 번 돈다:** 07:30 에는 전날 저녁 영상까지 들어간다. 09:30 에 아침 방송(알상무 당일전략 등)을 더해 오늘 페이지를 다시 만든다.
+- **두 번 돈다:** 07:30 에는 전날 저녁 영상까지 들어간다. 09:30·10:30 에 아침 방송(알상무 당일전략 등)을 더해 오늘 페이지를 다시 만든다. 생방송은 끝난 뒤 처리 시간이 들쭉날쭉해 두 번 본다.
 - **채널 추가:** `channels.yml` 에 이름과 채널 ID 를 적는다.
 
 ## 실행
 
 ```bash
-scripts/launchd/install.sh                 # 평일 07:30 브리핑 · 09:30 유튜버 요약 자동 실행 등록 (최초 1회)
+scripts/launchd/install.sh                 # 평일 07:30 브리핑 · 09:30·10:30 유튜버 요약 자동 실행 등록 (최초 1회)
 scripts/launchd/run-briefing.sh            # 지금 한 번 실행 (커밋·푸시까지)
 scripts/launchd/run-briefing.sh youtube    # 유튜버 요약만 더해 오늘 페이지 다시 만들기
 NO_PUSH=1 scripts/launchd/run-briefing.sh  # 시험 실행 (푸시 안 함)

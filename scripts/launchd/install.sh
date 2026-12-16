@@ -1,7 +1,7 @@
 #!/bin/bash
 # LaunchAgent 등록(다시 실행하면 새 설정으로 교체). 예전 k-ant-daily 작업들은 내린다.
 #   briefing  평일 07:30 장전 브리핑
-#   youtube   평일 09:30 아침 방송 유튜버 요약을 더해 다시 만들기
+#   youtube   평일 09:30·10:30 아침 방송 유튜버 요약을 더해 다시 만들기
 set -eu
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 AGENTS="$HOME/Library/LaunchAgents"

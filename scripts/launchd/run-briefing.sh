@@ -1,7 +1,7 @@
 #!/bin/bash
 # 평일 장전 브리핑.
 #   run-briefing.sh          07:30 — 수집 → Claude 글쓰기 → 유튜버 요약 → 렌더 → 커밋·푸시
-#   run-briefing.sh youtube  09:30 — 아침 방송까지 유튜버 요약만 더해 오늘 페이지를 다시 만든다
+#   run-briefing.sh youtube  09:30·10:30 — 아침 방송까지 유튜버 요약만 더해 오늘 페이지를 다시 만든다
 # launchd 에서 돌 때는 로그 파일로, 터미널에서 직접 돌리면 화면으로 출력한다.
 # NO_PUSH=1 이면 커밋·푸시를 건너뛴다(시험용).
 set -u
