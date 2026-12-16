@@ -119,9 +119,31 @@ events:
   description: 8:30 ET (한국 22:30). 추가 금리 인상 우려 속 연말 소비 흐름 확인.
   source: https://www.census.gov/retail/release_schedule.html
   importance: 2
+  result:
+    outcome: asexpected
+    summary: "전월 대비 보합으로 예상치 부합. 주유소 매출이 5.3% 줄었고, 주유소를 빼면 +0.5%. 같은 날 미 증시는 반도체 반등으로 S&P 500 +1.17%, 나스닥 +1.48%."
+    filled_at: '2026-12-17'
 - date: '2026-12-30'
   category: macro
   title: FOMC 의사록 공개 (12월 회의)
   description: 12/8~9 회의 의사록. 12/30 14:00 ET (한국 12/31 04:00, 국내 휴장일).
   source: https://www.federalreserve.gov/newsevents/2026-december.htm
+  importance: 2
+- date: '2026-12-17'
+  category: macro
+  title: 유럽중앙은행(ECB) 통화정책회의 결정
+  description: 14:15 CET (한국 22:15) 발표 후 총재 기자회견. 예금금리 2.50%→2.75% 인상 여부.
+  source: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+  importance: 2
+- date: '2026-12-17'
+  category: macro
+  title: 영란은행(BOE) 통화정책위원회 결정
+  description: 12:00 GMT (한국 21:00). 현재 기준금리 4.00%.
+  source: https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
+  importance: 2
+- date: '2027-01-15'
+  category: macro
+  title: 미 12월 소매판매 발표
+  description: 8:30 ET (한국 22:30). 연말 소비 결과 확인.
+  source: https://www.census.gov/retail/release_schedule.html
   importance: 2
