@@ -109,6 +109,24 @@ tr:last-child td { border-bottom: 0; }
 .news a { text-decoration: none; }
 .news a:hover { text-decoration: underline; }
 
+.views { display: grid; gap: 10px; }
+@media (min-width: 620px) { .views { grid-template-columns: 1fr 1fr; } }
+.views .card + .card { margin-top: 0; }
+.view { display: flex; flex-direction: column; }
+.view-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.view-top b { font-size: 17px; }
+.tone { font-size: 12.5px; font-weight: 700; padding: 1px 9px; border-radius: 99px; border: 1px solid currentColor; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 4px; }
+.chip { font-size: 13px; padding: 2px 8px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line); }
+.vrow { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.vrow > span:first-child { font-size: 12.5px; font-weight: 700; margin-right: 4px; }
+.view .more { margin-top: auto; padding-top: 10px; font-size: 13px; color: var(--muted); text-decoration: none; }
+.ch-head { font-size: 16px; margin: 28px 0 10px; scroll-margin-top: 64px; }
+.yt-head { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; margin-bottom: 8px; }
+.yt-head img { flex: none; width: 128px; height: 72px; object-fit: cover; border-radius: 8px; background: var(--panel-2); }
+.yt-head > span { display: flex; flex-direction: column; min-width: 0; }
+.yt-head b { font-size: 15.5px; line-height: 1.4; }
+.yt-head .watch { font-size: 12.5px; color: var(--up); font-weight: 650; margin-top: 2px; }
 /* 탭: 스크립트가 켜졌을 때만. 칸 제목은 탭 이름과 겹치니 숨긴다(요약 탭 안의 '시장 숫자'만 남김). */
 [hidden] { display: none !important; }
 .tabs {
@@ -287,36 +305,74 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
 
 
 
-<section class="panel" id="p-youtube" data-tab="유튜버" data-count="5">
+
+<section class="panel" id="p-youtube" data-tab="유튜버" data-count="2">
   <h2>유튜버들은 뭐라 했나</h2>
   <p class="small" style="margin-top:0">영상 자막을 Claude가 요약했습니다. 화자 개인의 의견이고, 자동 자막이라 틀린 부분이 있을 수 있습니다. 시각을 누르면 그 장면부터 재생됩니다.</p>
+  <div class="views">
+  <div class="card view">
+    <div class="view-top"><b>알상무</b><span class="tone flat">신중</span></div>
+    
+    <p class="lead"><b>길게는 비관적이나 한국은 단기 악재를 반영했다고 봤다</b></p>
+    <p>연말이라 반등할 이벤트나 내년을 이끌 테마가 보이지 않고, 연준의 태도가 바뀌기 전까지 AI 쪽은 계속 힘들 것이라고 봤다. 금요일 미국 선물·옵션 만기까지 흔들릴 수 있지만, 한국 시장은 단기 악재를 다 반영해 낙폭이 제한적이고 장중 급락이 있어도 반등이 있을 것이라고 했다. 매수 태도는 전날 「매일 종가 근처에 1%씩」에서 「종가쯤 평소보다 많이」로 바뀌었다.</p>
+    <div class="chips"><span class="chip">코스피 <b class="n">5,000</b></span><span class="chip">코스피 <b class="n">4,000</b> <span class="sub">내년</span></span><span class="chip">코스닥 저항 <b class="n">760</b></span><span class="chip">원/달러 환율 <b class="n">1,350원</b></span></div>
+    <div class="vrow"><span class="up">▲ 주목</span> 코스닥</div>
+    <div class="vrow"><span class="down">▼ 경계</span> AI · 빚 많은 기업 · 해외 주식</div>
+    <div class="vrow"><span class="sub">매매 태도</span> 한국 시장은 종가쯤 평소보다 많이 사고, 해외 주식은 나중에 사겠다고 했다</div>
+    
+    <a class="more" href="#ch-1">영상 4편 요약 보기 ↓</a>
+  </div><div class="card view">
+    <div class="view-top"><b>머니코믹스</b><span class="tone flat">신중</span></div>
+    
+    <p class="lead"><b>AI 투자 축소 우려가 시장을 덮었고 코스닥은 바닥권</b></p>
+    <p>슈카는 빅테크가 AI 자본 지출을 줄일 수 있다는 의구심이 시장을 덮고 있으며, 이런 우려가 풀려야 주가가 오를 수 있다고 봤다. 다만 10~20% 축소는 이미 주가에 반영된 것 같다고 했다. 코스피는 한두 달째 5,000선 부근을 오가고 있고, 코스닥은 너무 많이 빠져 더 밀릴 데가 없어 보인다고 말했다.</p>
+    <div class="chips"><span class="chip">코스피 <b class="n">5,000선 안팎 등락</b> <span class="sub">최근 한두 달</span></span><span class="chip">코스닥 하단 <b class="n">600</b></span><span class="chip">코스닥 목표 <b class="n">800~900</b></span><span class="chip">달러 인덱스 <b class="n">105~106 (연고점)</b> <span class="sub">최근 두 달 반</span></span></div>
+    
+    
+    <div class="vrow"><span class="sub">매매 태도</span> 흐름에 따라 전략을 유연하게 바꾸고, 바닥이 깨지면 저가·분할 매수와 장기 투자로 가자고 농담을 섞어 말했다</div>
+    
+    <a class="more" href="#ch-2">영상 1편 요약 보기 ↓</a>
+  </div>
+  </div>
+
+  
+  <h3 class="ch-head" id="ch-1">알상무 <span class="sub">영상 4편</span></h3>
   <div class="card issue yt">
-    <div class="tags"><span class="tag">알상무</span><span class="sub">12/16 08:59 · 15분</span></div>
-    <h3><a href="https://www.youtube.com/watch?v=VbJkpofIBW4" target="_blank" rel="noopener">당일전략 (1216 수)</a></h3>
+    <a class="yt-head" href="https://www.youtube.com/watch?v=VbJkpofIBW4" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/VbJkpofIBW4/mqdefault.jpg" alt="" loading="lazy" width="128" height="72">
+      <span><span class="sub">12/16 08:59 · 15분</span>
+        <b>당일전략 (1216 수)</b><span class="watch">▶ 유튜브에서 보기</span></span>
+    </a>
     <p class="lead"><b>긴 그림은 비관적이지만 한국 시장은 단기 악재를 반영했다고 보고 종가쯤 매수</b></p>
     <p>시장의 상승 기대감이 꺾인 뒤 체념 쪽으로 가고 있고, 연말이라 새로 반등할 이벤트나 내년을 이끌 테마도 보이지 않는다고 봤다. 윌리엄스 뉴욕 연준 총재가 FOMC 직후 금리를 더 올려야 한다고 말한 것을 매우 중요한 신호로 꼽으며, 연준의 태도가 바뀌기 전까지 AI 쪽은 계속 힘들 것이라고 했다. 어제 미국 하락은 금요일 선물·옵션 만기를 앞둔 포지션 축소로 풀이했고, 이런 흐름이 금요일까지 이어질 수 있다고 봤다. 다만 한국 시장은 단기적으로 이를 다 반영해 낙폭이 제한적이고, 장중 급락이 있어도 반등이 있을 것이라고 했다.</p>
     <dl>
-      <dt>레벨</dt><dd><div>코스피 <b>기타 5,000</b> <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=784s" target="_blank" rel="noopener">13:04</a></div><div>코스피 <b>기타 4,000</b> <span class="sub">내년</span> <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=722s" target="_blank" rel="noopener">12:02</a></div></dd>
+      <dt>레벨</dt><dd><div>코스피 <b>5,000</b> <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=784s" target="_blank" rel="noopener">13:04</a></div><div>코스피 <b>4,000</b> <span class="sub">내년</span> <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=722s" target="_blank" rel="noopener">12:02</a></div></dd>
       <dt>업종</dt><dd><div><span class="arrow up">▲</span> <b>코스닥</b> 하락을 보는 사람이 너무 많다며, 물리더라도 어제에 이어 코스닥 쪽을 사겠다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=661s" target="_blank" rel="noopener">11:01</a></div><div><span class="arrow down">▼</span> <b>AI</b> 연준이 AI 투자 과열을 불편해하고 있고, 금융·제도·법률 쪽에서 계속 발목을 잡을 것이라고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=540s" target="_blank" rel="noopener">9:00</a></div><div><span class="arrow down">▼</span> <b>빚 많은 기업</b> 내년에는 IPO와 국채 증가 등으로 달러 현금이 필요한 곳이 많아 부채가 큰 기업이 힘들 것이라고 했다. <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=784s" target="_blank" rel="noopener">13:04</a></div><div><span class="arrow down">▼</span> <b>해외 주식</b> 한국 시장은 매수로 보지만 나머지 해외 주식 시장은 지금 사지 않고 나중에 사겠다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=753s" target="_blank" rel="noopener">12:33</a></div></dd>
       <dt>종목</dt><dd><div><b>삼성전자</b> 아침에 16만 원에 시작해 샀다고 했고, 20만 원도 살 만한 가격으로 꼽았다. <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=722s" target="_blank" rel="noopener">12:02</a></div><div><b>SK하이닉스</b> 100만 원이면 살 만하다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=784s" target="_blank" rel="noopener">13:04</a></div><div><b>소프트뱅크</b> 빚이 너무 많고 정리가 잘 안 됐다며 여전히 좋아하지 않는다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=784s" target="_blank" rel="noopener">13:04</a></div><div><b>오라클</b> 소프트뱅크와 함께 부채 부담이 큰 곳으로 꼽으며 부정적으로 봤다. <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=784s" target="_blank" rel="noopener">13:04</a></div><div><b>엔비디아</b> 지금은 사지 않고, 앤트로픽 등과 함께 상황이 정리되면 사겠다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=VbJkpofIBW4&t=753s" target="_blank" rel="noopener">12:33</a></div></dd>
       <dt>매매 태도</dt><dd>한국 시장은 종가쯤 평소보다 많이 사고, 해외 주식은 나중에 산다</dd>
     </dl>
     <div class="src">자막 주의: 삼성전자 가격이 16만 원과 20만 원으로 다르게 나와 자막 숫자가 정확하지 않을 수 있다. 이번 주 5영업일 동안 종가쯤 1%씩 산다고 한 「반꿀이」는 자막만으로 무엇인지 확인되지 않아 종목에서 뺐다.</div>
   </div><div class="card issue yt">
-    <div class="tags"><span class="tag">알상무</span><span class="sub">12/15 17:26 · 33분</span></div>
-    <h3><a href="https://www.youtube.com/watch?v=iAt94ZeISJE" target="_blank" rel="noopener">지표추적자 (12월 15일 화요일)</a></h3>
+    <a class="yt-head" href="https://www.youtube.com/watch?v=iAt94ZeISJE" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/iAt94ZeISJE/mqdefault.jpg" alt="" loading="lazy" width="128" height="72">
+      <span><span class="sub">12/15 17:26 · 33분</span>
+        <b>지표추적자 (12월 15일 화요일)</b><span class="watch">▶ 유튜브에서 보기</span></span>
+    </a>
     <p class="lead"><b>자산 현금화로 흔들리는 연말, 바닥은 몰라도 조금씩 살 만한 레벨</b></p>
     <p>뚜렷한 이유 없이 크게 흔들린 하루였다며, 외국인이 물량을 정리하고 있고 여러 자산이 현금으로 바뀌는 과정이라고 봤다. 경기는 침체가 아니라 둔화로 봐야 한다면서도, 기준금리를 올렸는데 시장금리가 내리는 것은 가장 안 좋은 조합이라고 했다. 코스피는 5,000을 지켰지만 20일 이동평균을 밑돌아 기술적으로 약하고, 나스닥과 닛케이 차트도 좋지 않다고 평가했다. 금요일 미국 선물옵션 만기를 이번 주 가장 중요한 일정으로 꼽으며 변동성이 커질 수 있다고 했지만, 반등 신호가 있었던 만큼 살 만한 레벨이라고 봤다.</p>
     <dl>
-      <dt>레벨</dt><dd><div>코스피 <b>지지 5,000</b> <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=886s" target="_blank" rel="noopener">14:46</a></div><div>코스닥 <b>저항 760</b> <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1008s" target="_blank" rel="noopener">16:48</a></div><div>코스닥 <b>저항 777</b> <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=978s" target="_blank" rel="noopener">16:18</a></div><div>원/달러 환율 <b>기타 1,350원</b> <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1162s" target="_blank" rel="noopener">19:22</a></div></dd>
+      <dt>레벨</dt><dd><div>코스피 <b>지지 5,000</b> <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=886s" target="_blank" rel="noopener">14:46</a></div><div>코스닥 <b>저항 760</b> <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1008s" target="_blank" rel="noopener">16:48</a></div><div>코스닥 <b>저항 777</b> <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=978s" target="_blank" rel="noopener">16:18</a></div><div>원/달러 환율 <b>1,350원</b> <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1162s" target="_blank" rel="noopener">19:22</a></div></dd>
       <dt>업종</dt><dd><div><span class="arrow flat">◆</span> <b>반도체</b> 그동안 과하게 오른 만큼 먼저 쪼그라들었고, 필라델피아 반도체 지수가 60일 이동평균 아래에 있어 강해지기 어렵다고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1780s" target="_blank" rel="noopener">29:40</a></div><div><span class="arrow flat">◆</span> <b>금융지주</b> 금융지주가 대부분 하락한 점을 들어 금리 인상 같은 매크로 부담이 반도체 한 업종만의 문제가 아니라고 했다. <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=824s" target="_blank" rel="noopener">13:44</a></div><div><span class="arrow flat">◆</span> <b>금·원자재</b> 원자재 전반이 약하고 관련 펀드와 ETF에서 자금이 회수되면서 금 선물도 매도되고 있다고 설명했다. <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1624s" target="_blank" rel="noopener">27:04</a></div></dd>
       <dt>종목</dt><dd><div><b>삼성전자</b> 전저점인 16만 6,000원을 뚫고 내려가려는 모습이라면서, 본인은 이날 아침에 샀고 16만 원대로 내려가면 더 사겠다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1438s" target="_blank" rel="noopener">23:58</a></div><div><b>SK하이닉스</b> 움직임을 예측하기 어려워 잘 다루지 않는다며, 자사주 매입 종료로 나온 매도가 시장 전반의 하락으로 번졌을 수 있다고 추측했다. <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1530s" target="_blank" rel="noopener">25:30</a></div><div><b>오라클</b> 실적은 좋았지만 가이던스가 별로였고 주가 반응도 약해, 다른 뉴스가 나오면 호재가 묻히고 많이 하락할 수도 있다고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1593s" target="_blank" rel="noopener">26:33</a></div><div><b>소프트뱅크그룹</b> 빚이 너무 많고 현금 회수가 오래 걸리는 사업을 벌여 굉장히 안 좋게 본다며, 20일 이동평균을 다시 밑돌면 파장이 클 것이라고 했다. <a class="ts" href="https://www.youtube.com/watch?v=iAt94ZeISJE&t=1718s" target="_blank" rel="noopener">28:38</a></div></dd>
       <dt>매매 태도</dt><dd>이번 주는 매일 종가 근처에 1%씩 사서 내년 초까지 가져가고, 이번 주에는 손절하지 않는다고 했다</dd>
     </dl>
     <div class="src">자막 주의: 코스닥의 돌파 기준으로 760과 777이 섞여 나와, 자막만으로는 두 숫자의 구분이 분명하지 않다.</div>
   </div><div class="card issue yt">
-    <div class="tags"><span class="tag">알상무</span><span class="sub">12/15 15:46 · 17분</span></div>
-    <h3><a href="https://www.youtube.com/watch?v=TjgPhlsClgo" target="_blank" rel="noopener">당일전략(1215 화요일 오전 8시 30분) 풀버젼</a></h3>
+    <a class="yt-head" href="https://www.youtube.com/watch?v=TjgPhlsClgo" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/TjgPhlsClgo/mqdefault.jpg" alt="" loading="lazy" width="128" height="72">
+      <span><span class="sub">12/15 15:46 · 17분</span>
+        <b>당일전략(1215 화요일 오전 8시 30분) 풀버젼</b><span class="watch">▶ 유튜브에서 보기</span></span>
+    </a>
     <p class="lead"><b>중앙은행 긴축은 부담이지만 한국은 비관할 필요 없고 코스닥을 나눠 산다</b></p>
     <p>주 후반 주요 중앙은행들의 금리 인상이 예정돼 있어 통화정책이 주식시장에 부담이 된다고 봤고, 당분간 금리 인하는 기대하지 말라고 했다. 기관은 연말에 손실을 피하려고 포지션을 줄이는 경향이 있어 연초까지는 큰 수요가 들어오기 어렵다고 했다. 이날 시장은 한산한 가운데 크게 움직이지 않고, 방향을 보자면 조금 하락할 수 있다고 봤다. 한국 시장은 힘이 빠져 몇 번 더 밀릴 수 있지만 비관할 필요는 없고, 당분간 전 세계 지수 중 위쪽으로 볼 만한 것은 코스닥뿐이라고 했다.</p>
     <dl>
@@ -327,30 +383,40 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
     </dl>
     <div class="src">자막 주의: 한국 시장과 대비해 미국 시장 전망을 말한 대목(16:05 무렵)은 자막이 깨져 뜻이 분명하지 않아 뺐다.</div>
   </div><div class="card issue yt">
-    <div class="tags"><span class="tag">머니코믹스</span><span class="sub">12/15 15:39 · 59분</span></div>
-    <h3><a href="https://www.youtube.com/watch?v=uW2qwRtSoUw" target="_blank" rel="noopener">🔴 LIVE [슈카의 시황방송] 12월15일ㅣG20 개막, 국제 정세는 어떻게 될까</a></h3>
-    <p class="lead"><b>AI 투자 축소 우려에 반도체는 약세, 많이 빠진 코스닥은 바닥권이라는 시각</b></p>
-    <p>슈카는 빅테크가 AI 자본 지출을 줄일 수 있다는 의구심이 시장을 덮고 있다고 봤고, 10~20% 축소는 이미 주가에 반영된 것 같다고 했다. 엔비디아의 AI 반도체 중국 수출 중단 소식까지 겹쳐 반도체주가 약하며, 이런 우려가 풀려야 주가가 오를 수 있다고 봤다. 코스피는 한두 달째 5,000선 부근을 오가고 있고, 코스닥은 너무 많이 빠져 더 밀릴 데가 없어 보인다고 했다. 환율은 유로와 엔화 약세로 달러 인덱스가 연고점까지 오른 영향을 받고 있고, 금리는 최근 내려오며 안정되는 모습이라고 설명했다.</p>
-    <dl>
-      <dt>레벨</dt><dd><div>코스피 <b>기타 5,000선 안팎 등락</b> <span class="sub">최근 한두 달</span> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3130s" target="_blank" rel="noopener">52:10</a></div><div>코스닥 <b>기타 650~750 등락</b> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3130s" target="_blank" rel="noopener">52:10</a></div><div>코스닥 <b>목표 800~900</b> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3160s" target="_blank" rel="noopener">52:40</a></div><div>코스닥 <b>하단 600</b> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=357s" target="_blank" rel="noopener">5:57</a></div><div>달러 인덱스 <b>기타 105~106 (연고점)</b> <span class="sub">최근 두 달 반</span> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=1670s" target="_blank" rel="noopener">27:50</a></div></dd>
-      <dt>업종</dt><dd><div><span class="arrow flat">◆</span> <b>AI 반도체</b> AI 투자가 얼마나 줄어드느냐가 관건이며, 아직 줄인다고 한 곳은 없지만 시장은 축소를 예상하는 것 같다고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=2014s" target="_blank" rel="noopener">33:34</a></div><div><span class="arrow flat">◆</span> <b>바이오</b> 최근 코스닥 강세를 이끌었지만 이날은 차익 실현이 조금 나온다고 설명했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=2454s" target="_blank" rel="noopener">40:54</a></div><div><span class="arrow flat">◆</span> <b>보안</b> 안랩과 삼성SDS의 상승 폭을 보며 보안 쪽이 강하다고 말했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=2545s" target="_blank" rel="noopener">42:25</a></div></dd>
-      <dt>종목</dt><dd><div><b>엔비디아</b> AI 반도체 중국 수출을 스스로 중단했다는 소식을 전하며, 소극적인 모습에 시장 전반도 힘이 빠졌다고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=1825s" target="_blank" rel="noopener">30:25</a></div><div><b>삼성전자</b> 17만~19만 원 사이에서 약하게 움직이고 있으나 밴드를 벗어나지는 않았다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3190s" target="_blank" rel="noopener">53:10</a></div><div><b>SK하이닉스</b> 110만~130만 원 사이를 오가고 있으며, 이날 장중 낙폭을 일부 되돌렸다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3190s" target="_blank" rel="noopener">53:10</a></div><div><b>현대차</b> 악재는 다 반영된 것 같고 가격도 나쁘지 않지만, 오르려면 시간이 걸릴 것 같다고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=2296s" target="_blank" rel="noopener">38:16</a></div><div><b>안랩</b> 5만~6만 원대에서 27만 원까지 올랐다며 놀라워했고, 원래 위아래 움직임이 큰 종목이라고 했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=1517s" target="_blank" rel="noopener">25:17</a></div></dd>
-      <dt>매매 태도</dt><dd>흐름에 따라 전략을 유연하게 바꾸고, 바닥이 깨지면 저가·분할 매수와 장기 투자로 가자고 농담을 섞어 말했다</dd>
-    </dl>
-    <div class="src">자막 주의: 코스닥 목표는 자막에 「8900」으로 적혀 있어 맥락상 800~900으로 풀었다. 원·달러 환율은 20원가량 올랐다는 말은 분명하지만 「1,300원」이라는 수준은 자막이 불확실해 뺐다.</div>
-  </div><div class="card issue yt">
-    <div class="tags"><span class="tag">알상무</span><span class="sub">12/15 09:51 · 11분</span></div>
-    <h3><a href="https://www.youtube.com/watch?v=j8uqJn-CYcE" target="_blank" rel="noopener">당일전략 (1215 화)</a></h3>
+    <a class="yt-head" href="https://www.youtube.com/watch?v=j8uqJn-CYcE" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/j8uqJn-CYcE/mqdefault.jpg" alt="" loading="lazy" width="128" height="72">
+      <span><span class="sub">12/15 09:51 · 11분</span>
+        <b>당일전략 (1215 화)</b><span class="watch">▶ 유튜브에서 보기</span></span>
+    </a>
     <p class="lead"><b>연말까지 큰 수요는 어렵고, 금리 인하 기대도 접어야 한다</b></p>
     <p>미국 시장이 강하게 출발했다가 특별한 이유 없이 밀릴 만큼 힘이 없다고 봤다. 연중에 지수를 산 투자자는 대부분 손실이라 기관이 포지션을 늘리기보다 줄이려 할 것이고, 연말까지 큰 수요는 들어오기 어려우며 연초까지 눈치를 봐야 한다고 말했다. 이번 주 목·금에 주요 중앙은행의 금리 인상이 예상돼 주 후반으로 갈수록 부담이 커지고, 당분간 금리 인하는 기대하면 안 된다고 했다. 물가와 금리가 오른 책임은 중앙은행이 아니라 트럼프 정부의 관세·유가 정책과 하이퍼스케일러의 데이터센터 투자에 있다고 봤다.</p>
     <dl>
-      <dt>레벨</dt><dd><div>나스닥 <b>기타 연초 대비 +1~2%</b> <a class="ts" href="https://www.youtube.com/watch?v=j8uqJn-CYcE&t=174s" target="_blank" rel="noopener">2:54</a></div></dd>
+      <dt>레벨</dt><dd><div>나스닥 <b>연초 대비 +1~2%</b> <a class="ts" href="https://www.youtube.com/watch?v=j8uqJn-CYcE&t=174s" target="_blank" rel="noopener">2:54</a></div></dd>
       <dt>업종</dt><dd><div><span class="arrow down">▼</span> <b>AI·하이퍼스케일러</b> 버는 돈보다 쓰는 돈이 많고 모델 경쟁이 심해, 설비투자를 줄이겠다고 하지 않으면 주식시장이 투자하지 않을 것이라고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=j8uqJn-CYcE&t=542s" target="_blank" rel="noopener">9:02</a></div></dd>
       
       <dt>매매 태도</dt><dd>시장이 조용할 때 상황별 대응과 종목을 공부해 두고, 개인은 종목보다 실패 확률이 낮은 지수 투자를 고민하라고 했다</dd>
     </dl>
     <div class="src">자막 주의: 나스닥의 연초 대비 상승률은 자막에 7%, 3%, 1~2%가 잇따라 나와, 화자가 마지막에 말한 어제 하락 후 수치로 적었다. 자막이 문장 중간에 끊겨 마지막 발언은 확인하지 못했다.</div>
   </div>
+  
+  <h3 class="ch-head" id="ch-2">머니코믹스 <span class="sub">영상 1편</span></h3>
+  <div class="card issue yt">
+    <a class="yt-head" href="https://www.youtube.com/watch?v=uW2qwRtSoUw" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/uW2qwRtSoUw/mqdefault.jpg" alt="" loading="lazy" width="128" height="72">
+      <span><span class="sub">12/15 15:39 · 59분</span>
+        <b>🔴 LIVE [슈카의 시황방송] 12월15일ㅣG20 개막, 국제 정세는 어떻게 될까</b><span class="watch">▶ 유튜브에서 보기</span></span>
+    </a>
+    <p class="lead"><b>AI 투자 축소 우려에 반도체는 약세, 많이 빠진 코스닥은 바닥권이라는 시각</b></p>
+    <p>슈카는 빅테크가 AI 자본 지출을 줄일 수 있다는 의구심이 시장을 덮고 있다고 봤고, 10~20% 축소는 이미 주가에 반영된 것 같다고 했다. 엔비디아의 AI 반도체 중국 수출 중단 소식까지 겹쳐 반도체주가 약하며, 이런 우려가 풀려야 주가가 오를 수 있다고 봤다. 코스피는 한두 달째 5,000선 부근을 오가고 있고, 코스닥은 너무 많이 빠져 더 밀릴 데가 없어 보인다고 했다. 환율은 유로와 엔화 약세로 달러 인덱스가 연고점까지 오른 영향을 받고 있고, 금리는 최근 내려오며 안정되는 모습이라고 설명했다.</p>
+    <dl>
+      <dt>레벨</dt><dd><div>코스피 <b>5,000선 안팎 등락</b> <span class="sub">최근 한두 달</span> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3130s" target="_blank" rel="noopener">52:10</a></div><div>코스닥 <b>650~750 등락</b> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3130s" target="_blank" rel="noopener">52:10</a></div><div>코스닥 <b>목표 800~900</b> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3160s" target="_blank" rel="noopener">52:40</a></div><div>코스닥 <b>하단 600</b> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=357s" target="_blank" rel="noopener">5:57</a></div><div>달러 인덱스 <b>105~106 (연고점)</b> <span class="sub">최근 두 달 반</span> <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=1670s" target="_blank" rel="noopener">27:50</a></div></dd>
+      <dt>업종</dt><dd><div><span class="arrow flat">◆</span> <b>AI 반도체</b> AI 투자가 얼마나 줄어드느냐가 관건이며, 아직 줄인다고 한 곳은 없지만 시장은 축소를 예상하는 것 같다고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=2014s" target="_blank" rel="noopener">33:34</a></div><div><span class="arrow flat">◆</span> <b>바이오</b> 최근 코스닥 강세를 이끌었지만 이날은 차익 실현이 조금 나온다고 설명했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=2454s" target="_blank" rel="noopener">40:54</a></div><div><span class="arrow flat">◆</span> <b>보안</b> 안랩과 삼성SDS의 상승 폭을 보며 보안 쪽이 강하다고 말했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=2545s" target="_blank" rel="noopener">42:25</a></div></dd>
+      <dt>종목</dt><dd><div><b>엔비디아</b> AI 반도체 중국 수출을 스스로 중단했다는 소식을 전하며, 소극적인 모습에 시장 전반도 힘이 빠졌다고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=1825s" target="_blank" rel="noopener">30:25</a></div><div><b>삼성전자</b> 17만~19만 원 사이에서 약하게 움직이고 있으나 밴드를 벗어나지는 않았다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3190s" target="_blank" rel="noopener">53:10</a></div><div><b>SK하이닉스</b> 110만~130만 원 사이를 오가고 있으며, 이날 장중 낙폭을 일부 되돌렸다고 했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=3190s" target="_blank" rel="noopener">53:10</a></div><div><b>현대차</b> 악재는 다 반영된 것 같고 가격도 나쁘지 않지만, 오르려면 시간이 걸릴 것 같다고 봤다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=2296s" target="_blank" rel="noopener">38:16</a></div><div><b>안랩</b> 5만~6만 원대에서 27만 원까지 올랐다며 놀라워했고, 원래 위아래 움직임이 큰 종목이라고 했다. <a class="ts" href="https://www.youtube.com/watch?v=uW2qwRtSoUw&t=1517s" target="_blank" rel="noopener">25:17</a></div></dd>
+      <dt>매매 태도</dt><dd>흐름에 따라 전략을 유연하게 바꾸고, 바닥이 깨지면 저가·분할 매수와 장기 투자로 가자고 농담을 섞어 말했다</dd>
+    </dl>
+    <div class="src">자막 주의: 코스닥 목표는 자막에 「8900」으로 적혀 있어 맥락상 800~900으로 풀었다. 원·달러 환율은 20원가량 올랐다는 말은 분명하지만 「1,300원」이라는 수준은 자막이 불확실해 뺐다.</div>
+  </div>
+  
 </section>
 
 
@@ -463,6 +529,13 @@ footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
   }
   function fromHash() {
     var i = panels.findIndex(function (p) { return "#" + p.id.slice(2) === location.hash; });
+    var el = i < 0 && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var host = el && el.closest(".panel");
+    if (host) {  // 탭 안쪽 자리(#ch-1 등): 그 탭을 열고 그 자리로 간다
+      show(panels.indexOf(host), false);
+      el.scrollIntoView();
+      return;
+    }
     show(i < 0 ? 0 : i, false);
   }
   window.addEventListener("hashchange", fromHash);

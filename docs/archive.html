@@ -106,6 +106,24 @@ tr:last-child td { border-bottom: 0; }
 .news a { text-decoration: none; }
 .news a:hover { text-decoration: underline; }
 
+.views { display: grid; gap: 10px; }
+@media (min-width: 620px) { .views { grid-template-columns: 1fr 1fr; } }
+.views .card + .card { margin-top: 0; }
+.view { display: flex; flex-direction: column; }
+.view-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.view-top b { font-size: 17px; }
+.tone { font-size: 12.5px; font-weight: 700; padding: 1px 9px; border-radius: 99px; border: 1px solid currentColor; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 4px; }
+.chip { font-size: 13px; padding: 2px 8px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line); }
+.vrow { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.vrow > span:first-child { font-size: 12.5px; font-weight: 700; margin-right: 4px; }
+.view .more { margin-top: auto; padding-top: 10px; font-size: 13px; color: var(--muted); text-decoration: none; }
+.ch-head { font-size: 16px; margin: 28px 0 10px; scroll-margin-top: 64px; }
+.yt-head { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; margin-bottom: 8px; }
+.yt-head img { flex: none; width: 128px; height: 72px; object-fit: cover; border-radius: 8px; background: var(--panel-2); }
+.yt-head > span { display: flex; flex-direction: column; min-width: 0; }
+.yt-head b { font-size: 15.5px; line-height: 1.4; }
+.yt-head .watch { font-size: 12.5px; color: var(--up); font-weight: 650; margin-top: 2px; }
 /* 탭: 스크립트가 켜졌을 때만. 칸 제목은 탭 이름과 겹치니 숨긴다(요약 탭 안의 '시장 숫자'만 남김). */
 [hidden] { display: none !important; }
 .tabs {

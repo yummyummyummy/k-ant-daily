@@ -5,6 +5,8 @@
 2. yt-dlp 로 한국어 자막(없으면 자동 자막)을 받는다.
 3. 영상마다 `claude -p` 를 도구 없이 한 번 불러 .claude/commands/youtube.md 형식의 JSON 을 받는다.
 4. 그날(KST) 파일에 쌓고, 처리한 영상은 data/youtube/seen.json 에 적어 다시 보지 않는다.
+5. 그날 영상이 바뀐 유튜버마다 시각 카드를 다시 만든다(.claude/commands/youtube-channel.md
+   → data/youtube/YYYY-MM-DD.channels.json). 카드는 자막이 아니라 영상 요약만 읽는다.
 
 라이브 중이거나 자막이 아직 없는 영상은 건너뛰고 다음 실행 때 다시 본다.
 """
@@ -109,12 +111,16 @@ def transcript(path: Path) -> str:
     return text
 
 
+def spec(name: str) -> str:
+    """지시서에서 머리말(---)을 뗀 본문."""
+    text = (ROOT / ".claude" / "commands" / f"{name}.md").read_text(encoding="utf-8")
+    return re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+
+
 def prompt_for(video: dict, info: dict, text: str) -> str:
-    spec = (ROOT / ".claude" / "commands" / "youtube.md").read_text(encoding="utf-8")
-    spec = re.sub(r"\A---\n.*?\n---\n", "", spec, flags=re.S)
     dur = info.get("duration") or 0
     return (
-        f"{spec}\n\n## 영상\n\n"
+        f"{spec('youtube')}\n\n## 영상\n\n"
         f"- 채널: {video['channel']}\n- 제목: {video['title']}\n"
         f"- 올린 시각: {video['published']} (KST)\n- 길이: {dur // 60}분\n\n"
         f"## 자막\n\n{text}\n\n위 지시대로 JSON 객체 하나만 출력하라.\n"
@@ -164,6 +170,55 @@ def clean(s: dict) -> dict:
         "stance": str(s.get("stance") or "").strip(),
         "caveats": str(s.get("caveats") or "").strip(),
     }
+
+
+TONES = ("낙관", "중립", "신중", "비관")
+CARD_FIELDS = ("gist", "view", "levels", "sectors", "stocks", "stance", "published", "title")
+
+
+def channel_card(name: str, videos: list[dict]) -> dict:
+    briefs = [{k: v.get(k) for k in CARD_FIELDS} for v in videos]
+    prompt = (
+        f"{spec('youtube-channel')}\n\n## 유튜버: {name}\n\n## 영상 요약 (최신순)\n\n"
+        f"{json.dumps(briefs, ensure_ascii=False, indent=1)}\n\n위 지시대로 JSON 객체 하나만 출력하라.\n"
+    )
+    c = ask_claude(prompt)
+    if not c.get("headline") or not c.get("summary"):
+        raise ValueError("headline·summary 가 비었다")
+    strs = lambda key, n: [str(x).strip() for x in (c.get(key) or []) if str(x).strip()][:n]
+    return {
+        "channel": name,
+        "tone": c.get("tone") if c.get("tone") in TONES else "중립",
+        "headline": str(c["headline"]).strip(),
+        "summary": str(c["summary"]).strip(),
+        "levels": [
+            {f: str(x.get(f) or "").strip() for f in ("index", "kind", "value", "horizon")}
+            for x in (c.get("levels") or []) if isinstance(x, dict) and x.get("value")
+        ][:4],
+        "watch": strs("watch", 4),
+        "avoid": strs("avoid", 4),
+        "action": str(c.get("action") or "").strip(),
+        "videos": [v["id"] for v in videos],
+    }
+
+
+def update_cards(today: str, day: list[dict], order: list[str]) -> None:
+    """영상 구성이 바뀐 유튜버만 카드를 다시 만든다. 실패하면 예전 카드를 둔다."""
+    path = DATA / f"{today}.channels.json"
+    cards: dict = load_json(path, {})
+    for name in order:
+        videos = [v for v in day if v["channel"] == name]  # day 는 최신순
+        if not videos:
+            continue
+        if cards.get(name, {}).get("videos") == [v["id"] for v in videos]:
+            continue
+        try:
+            cards[name] = channel_card(name, videos)
+            print(f"# {name} 카드: [{cards[name]['tone']}] {cards[name]['headline']}")
+        except Exception as e:  # noqa: BLE001 — 다음 실행 때 다시 시도
+            print(f"! {name} 카드 실패: {str(e)[:300]}")
+    if cards:
+        save_json(path, cards)
 
 
 def main() -> int:
@@ -251,6 +306,7 @@ def main() -> int:
         day.sort(key=lambda x: x["published"], reverse=True)
         save_json(day_path, day)
     print(f"요약 추가 {added}개 · 오늘 누적 {len(day)}개")
+    update_cards(today, day, [ch["name"] for ch in channels])
     return 0
 
 

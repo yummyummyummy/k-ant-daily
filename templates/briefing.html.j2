@@ -99,22 +99,46 @@
 {% endif %}
 
 {% if youtube %}
+{% set tone_cls = {"낙관": "up", "비관": "down"} %}
 <section class="panel" id="p-youtube" data-tab="유튜버" data-count="{{ youtube | length }}">
   <h2>유튜버들은 뭐라 했나</h2>
   <p class="small" style="margin-top:0">영상 자막을 Claude가 요약했습니다. 화자 개인의 의견이고, 자동 자막이라 틀린 부분이 있을 수 있습니다. 시각을 누르면 그 장면부터 재생됩니다.</p>
-  {% for v in youtube %}<div class="card issue yt">
-    <div class="tags"><span class="tag">{{ v.channel }}</span><span class="sub">{{ v.published[5:10] | replace("-", "/") }} {{ v.published[11:16] }}{% if v.duration %} · {{ v.duration // 60 }}분{% endif %}</span></div>
-    <h3><a href="{{ v.url }}" target="_blank" rel="noopener">{{ v.title }}</a></h3>
+  <div class="views">
+  {% for g in youtube %}{% set c = g.card %}<div class="card view">
+    <div class="view-top"><b>{{ g.name }}</b>{% if c %}<span class="tone {{ tone_cls.get(c.tone, 'flat') }}">{{ c.tone }}</span>{% endif %}</div>
+    {% if c %}
+    <p class="lead"><b>{{ c.headline }}</b></p>
+    <p>{{ c.summary }}</p>
+    {% if c.levels %}<div class="chips">{% for l in c.levels %}<span class="chip">{{ l.index }}{% if l.kind != "기타" %} {{ l.kind }}{% endif %} <b class="n">{{ l.value }}</b>{% if l.horizon %} <span class="sub">{{ l.horizon }}</span>{% endif %}</span>{% endfor %}</div>{% endif %}
+    {% if c.watch %}<div class="vrow"><span class="up">▲ 주목</span> {{ c.watch | join(" · ") }}</div>{% endif %}
+    {% if c.avoid %}<div class="vrow"><span class="down">▼ 경계</span> {{ c.avoid | join(" · ") }}</div>{% endif %}
+    {% if c.action %}<div class="vrow"><span class="sub">매매 태도</span> {{ c.action }}</div>{% endif %}
+    {% else %}
+    <p class="lead"><b>{{ g.videos[0].gist }}</b></p>
+    {% endif %}
+    <a class="more" href="#ch-{{ loop.index }}">영상 {{ g.videos | length }}편 요약 보기 ↓</a>
+  </div>{% endfor %}
+  </div>
+
+  {% for g in youtube %}
+  <h3 class="ch-head" id="ch-{{ loop.index }}">{{ g.name }} <span class="sub">영상 {{ g.videos | length }}편</span></h3>
+  {% for v in g.videos %}<div class="card issue yt">
+    <a class="yt-head" href="{{ v.url }}" target="_blank" rel="noopener">
+      <img src="https://i.ytimg.com/vi/{{ v.id }}/mqdefault.jpg" alt="" loading="lazy" width="128" height="72">
+      <span><span class="sub">{{ v.published[5:10] | replace("-", "/") }} {{ v.published[11:16] }}{% if v.duration %} · {{ v.duration // 60 }}분{% endif %}</span>
+        <b>{{ v.title }}</b><span class="watch">▶ 유튜브에서 보기</span></span>
+    </a>
     <p class="lead"><b>{{ v.gist }}</b></p>
     <p>{{ v.view }}</p>
     <dl>
-      {% if v.levels %}<dt>레벨</dt><dd>{% for l in v.levels %}<div>{{ l.index }} <b>{{ l.kind }} {{ l.value }}</b>{% if l.horizon %} <span class="sub">{{ l.horizon }}</span>{% endif %}{% if l.t is not none %} <a class="ts" href="{{ v.url }}&t={{ l.t }}s" target="_blank" rel="noopener">{{ l.t | ts }}</a>{% endif %}</div>{% endfor %}</dd>{% endif %}
+      {% if v.levels %}<dt>레벨</dt><dd>{% for l in v.levels %}<div>{{ l.index }} <b>{% if l.kind != "기타" %}{{ l.kind }} {% endif %}{{ l.value }}</b>{% if l.horizon %} <span class="sub">{{ l.horizon }}</span>{% endif %}{% if l.t is not none %} <a class="ts" href="{{ v.url }}&t={{ l.t }}s" target="_blank" rel="noopener">{{ l.t | ts }}</a>{% endif %}</div>{% endfor %}</dd>{% endif %}
       {% if v.sectors %}<dt>업종</dt><dd>{% for s in v.sectors %}<div><span class="arrow {{ {'주목': 'up', '경계': 'down'}.get(s.stance, 'flat') }}">{{ {'주목': '▲', '경계': '▼'}.get(s.stance, '◆') }}</span> <b>{{ s.name }}</b> {{ s.why }}{% if s.t is not none %} <a class="ts" href="{{ v.url }}&t={{ s.t }}s" target="_blank" rel="noopener">{{ s.t | ts }}</a>{% endif %}</div>{% endfor %}</dd>{% endif %}
       {% if v.stocks %}<dt>종목</dt><dd>{% for s in v.stocks %}<div><b>{{ s.name }}</b> {{ s.note }}{% if s.t is not none %} <a class="ts" href="{{ v.url }}&t={{ s.t }}s" target="_blank" rel="noopener">{{ s.t | ts }}</a>{% endif %}</div>{% endfor %}</dd>{% endif %}
       {% if v.stance %}<dt>매매 태도</dt><dd>{{ v.stance }}</dd>{% endif %}
     </dl>
     {% if v.caveats %}<div class="src">자막 주의: {{ v.caveats }}</div>{% endif %}
   </div>{% endfor %}
+  {% endfor %}
 </section>
 {% endif %}
 
@@ -187,6 +211,13 @@
   }
   function fromHash() {
     var i = panels.findIndex(function (p) { return "#" + p.id.slice(2) === location.hash; });
+    var el = i < 0 && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    var host = el && el.closest(".panel");
+    if (host) {  // 탭 안쪽 자리(#ch-1 등): 그 탭을 열고 그 자리로 간다
+      show(panels.indexOf(host), false);
+      el.scrollIntoView();
+      return;
+    }
     show(i < 0 ? 0 : i, false);
   }
   window.addEventListener("hashchange", fromHash);

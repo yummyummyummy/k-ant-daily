@@ -83,8 +83,15 @@ def timestamp(t) -> str:
 
 
 def load_youtube(today: str) -> list[dict]:
-    path = YOUTUBE / f"{today}.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    """유튜버별 묶음: 최근 영상을 올린 유튜버부터, 각자 시각 카드(없으면 None)와 영상 목록."""
+    path, cards_path = YOUTUBE / f"{today}.json", YOUTUBE / f"{today}.channels.json"
+    videos = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    cards = json.loads(cards_path.read_text(encoding="utf-8")) if cards_path.exists() else {}
+    groups: dict[str, dict] = {}
+    for v in sorted(videos, key=lambda x: x["published"], reverse=True):
+        g = groups.setdefault(v["channel"], {"name": v["channel"], "card": cards.get(v["channel"]), "videos": []})
+        g["videos"].append(v)
+    return list(groups.values())
 
 
 def env() -> Environment:
@@ -134,7 +141,7 @@ def main() -> int:
         (DOCS / "index.html").write_text(page, encoding="utf-8")
     (DOCS / "archive.html").write_text(e.get_template("archive.html.j2").render(reports=reports), encoding="utf-8")
     reports_path.write_text(json.dumps(reports, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"docs/{today}.html ({'글 포함' if briefing else '숫자만'}) · 유튜버 {len(youtube)}편 · 목록 {len(reports)}건")
+    print(f"docs/{today}.html ({'글 포함' if briefing else '숫자만'}) · 유튜버 {len(youtube)}명 {sum(len(g['videos']) for g in youtube)}편 · 목록 {len(reports)}건")
     return 0 if briefing else 2
 
 
